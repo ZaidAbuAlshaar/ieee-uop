@@ -5,7 +5,7 @@
 */
 window.SITE = {
   // Branch Instagram, full link, e.g. "https://www.instagram.com/your_handle/"
-  instagram: "",
+  instagram: "https://www.instagram.com/ieee.uop/",
 
   // Official IEEE student application (ieee.org) and the info page behind it
   joinUrl: "https://www.ieee.org/membership-application/public/join.html",
