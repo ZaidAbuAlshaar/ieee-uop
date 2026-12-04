@@ -17,10 +17,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/readex-pro-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=19">
+<link rel="stylesheet" href="assets/css/site.css?v=20">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__siteOk)document.documentElement.classList.remove('js');},2500);(function(){try{var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}})();</script>
-<script src="site.config.js?v=19" defer></script>
-<script src="assets/js/site.js?v=19" defer></script>
+<script src="site.config.js?v=20" defer></script>
+<script src="assets/js/site.js?v=20" defer></script>
 </head>
 <body>
 
@@ -50,31 +50,40 @@
 
   <!-- HERO -->
   <section class="hero" aria-labelledby="h-title">
+    <div class="hero__stage">
     <div class="hero__media" data-anim="media">
       <video id="promo" class="hero__video" autoplay playsinline muted preload="auto"
-             poster="assets/video/poster.jpg?v=19" aria-label="فيديو تعريفي عن IEEE">
-        <source src="assets/video/ieee-uop.mp4?v=19" type="video/mp4">
+             poster="assets/video/poster.jpg?v=20" aria-label="فيديو تعريفي عن IEEE">
+        <source src="assets/video/ieee-uop.mp4?v=20" type="video/mp4">
       </video>
       <div class="endov" id="endov" aria-hidden="true">
-        <p class="endov__q"><span data-l="ar" lang="ar">جاهز تكون جزء منّا؟</span><span data-l="en" lang="en">Ready to be part of it?</span></p>
-        <a class="btn btn--main" data-link="join" href="https://www.ieee.org/membership-application/public/join.html" target="_blank" rel="noopener" tabindex="-1">
-          <span data-l="ar" lang="ar">سجّل عضويتك الطلابية</span><span data-l="en" lang="en">Join IEEE as a student</span>
-          <svg aria-hidden="true" focusable="false" class="ico ico--dir"><use href="#i-arrow"/></svg>
-        </a>
-        <a class="btn btn--ghost endov__more" href="#about" tabindex="-1">
-          <span data-l="ar" lang="ar">انزل وشوف أكثر</span><span data-l="en" lang="en">Scroll to see more</span>
-          <svg aria-hidden="true" focusable="false" class="ico ico--down"><use href="#i-arrow"/></svg>
-        </a>
-        <button class="endov__again" type="button" id="againBtn" tabindex="-1">
-          <svg aria-hidden="true" focusable="false" class="ico"><use href="#i-replay"/></svg>
-          <span data-l="ar" lang="ar">شوف الفيديو مرة ثانية</span><span data-l="en" lang="en">Watch again</span>
-        </button>
+        <div class="endov__bar">
+          <button class="endov__lnk" type="button" id="againBtn" tabindex="-1"><svg aria-hidden="true" focusable="false" class="ico"><use href="#i-replay"/></svg><span data-l="ar" lang="ar">من الأول</span><span data-l="en" lang="en">Watch again</span></button>
+          <a class="endov__lnk" href="#about" tabindex="-1"><span data-l="ar" lang="ar">انزل لتحت</span><span data-l="en" lang="en">Scroll down</span><svg aria-hidden="true" focusable="false" class="ico ico--down"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="lan lan--end" aria-hidden="false">
+          <span class="lan__strap" aria-hidden="true"><b>IEEE</b></span><span class="lan__clip" aria-hidden="true"></span>
+          <a class="badge" data-link="join" href="https://www.ieee.org/membership-application/public/join.html" target="_blank" rel="noopener" tabindex="-1">
+            <span class="badge__slot" aria-hidden="true"></span>
+            <span class="badge__hd"><img src="assets/img/logo-uop-sb.png" alt="" width="779" height="250"></span>
+            <span class="badge__who">
+              <small lang="en">STUDENT MEMBER</small>
+              <strong><span data-l="ar" lang="ar">اسمك هون</span><span data-l="en" lang="en">Your name here</span></strong>
+              <em><span data-l="ar" lang="ar">من طلبة جامعة البترا</span><span data-l="en" lang="en">UoP student</span></em>
+            </span>
+            <span class="badge__ft"><span data-l="ar" lang="ar">سجّل عضويتك</span><span data-l="en" lang="en">Join IEEE</span>
+              <svg aria-hidden="true" focusable="false" class="ico ico--dir"><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
       </div>
+    </div>
+    <div class="vctl">
       <button class="pp" type="button" id="ppBtn" aria-label="إيقاف الفيديو مؤقتًا"><svg aria-hidden="true" focusable="false" class="ico"><use href="#i-pause"/></svg></button>
       <button class="snd" type="button" id="sndBtn" aria-pressed="false">
         <svg aria-hidden="true" focusable="false" class="ico"><use href="#i-mute"/></svg>
         <span data-l="ar" lang="ar">شغّل الصوت</span><span data-l="en" lang="en">Sound on</span>
       </button>
+    </div>
     </div>
 
     <div class="hero__copy">
@@ -86,18 +95,25 @@
         <span data-l="ar" lang="ar">مجتمع طلابي بجامعة البترا، وجزء من أكبر منظمة تقنية مهنية بالعالم. ورش، هاكاثونات، مسابقات، وناس بتحب تبني.</span>
         <span data-l="en" lang="en">A student community at the University of Petra, and part of the world’s largest technical professional organization. Workshops, hackathons, competitions, and people who like to build.</span>
       </p>
-      <div class="cta" data-anim="up">
-        <a class="btn btn--main" data-link="join" href="https://www.ieee.org/membership-application/public/join.html" target="_blank" rel="noopener">
-          <span data-l="ar" lang="ar">سجّل عضويتك الطلابية</span><span data-l="en" lang="en">Join IEEE as a student</span>
-          <svg aria-hidden="true" focusable="false" class="ico ico--dir"><use href="#i-arrow"/></svg>
-        </a>
-        <a class="btn btn--ghost" data-link="instagram" href="#" target="_blank" rel="noopener" hidden>
-          <svg aria-hidden="true" focusable="false" class="ico"><use href="#i-ig"/></svg><span>Instagram</span>
-        </a>
-        <a class="btn btn--ghost" href="#contact">
-          <svg aria-hidden="true" focusable="false" class="ico"><use href="#i-wa"/></svg>
-          <span data-l="ar" lang="ar">تواصل معنا</span><span data-l="en" lang="en">Contact us</span>
-        </a>
+      <div class="cta cta--badge" data-anim="up">
+        <div class="lan lan--hero" aria-hidden="false">
+          <span class="lan__strap" aria-hidden="true"><b>IEEE</b></span><span class="lan__clip" aria-hidden="true"></span>
+          <a class="badge" data-link="join" href="https://www.ieee.org/membership-application/public/join.html" target="_blank" rel="noopener">
+            <span class="badge__slot" aria-hidden="true"></span>
+            <span class="badge__hd"><img src="assets/img/logo-uop-sb.png" alt="" width="779" height="250"></span>
+            <span class="badge__who">
+              <small lang="en">STUDENT MEMBER</small>
+              <strong><span data-l="ar" lang="ar">اسمك هون</span><span data-l="en" lang="en">Your name here</span></strong>
+              <em><span data-l="ar" lang="ar">من طلبة جامعة البترا</span><span data-l="en" lang="en">University of Petra student</span></em>
+            </span>
+            <span class="badge__ft"><span data-l="ar" lang="ar">سجّل عضويتك الطلابية</span><span data-l="en" lang="en">Join IEEE as a student</span>
+              <svg aria-hidden="true" focusable="false" class="ico ico--dir"><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+        <p class="tlinks">
+          <a data-link="instagram" href="#" target="_blank" rel="noopener" hidden><span data-l="ar" lang="ar">انستغرام</span><span data-l="en" lang="en">Instagram</span> <small dir="ltr" data-ig-handle>@ieee.uop</small></a>
+          <a href="#contact"><span data-l="ar" lang="ar">احكي معنا على واتساب</span><span data-l="en" lang="en">Talk to us on WhatsApp</span></a>
+        </p>
       </div>
     </div>
   </section>
@@ -165,31 +181,31 @@
     <ol class="reel" id="reel" aria-label="شو بنعمل بالفرع">
       <li class="act" data-anim="up">
         <figure>
-          <img src="assets/img/do-conference.jpg?v=19" alt="طلاب وطالبات قاعدين على الطاولات بفعالية IMPACT" loading="lazy" decoding="async" width="960" height="1200">
+          <img src="assets/img/do-conference.jpg?v=20" alt="طلاب وطالبات قاعدين على الطاولات بفعالية IMPACT" loading="lazy" decoding="async" width="960" height="1200">
           <figcaption><span class="act__n">01</span><b><span data-l="ar" lang="ar">مؤتمرات وفعاليات</span><span data-l="en" lang="en">Conferences &amp; events</span></b><small><span data-l="ar" lang="ar">فعالية <bdi>IMPACT</bdi> عن الواقع الافتراضي</span><span data-l="en" lang="en">IMPACT, an event on virtual reality</span></small></figcaption>
         </figure>
       </li>
       <li class="act" data-anim="up">
         <figure>
-          <img src="assets/img/do-talk.jpg?v=19" alt="متحدثين على المسرح بجلسة عن الواقع الافتراضي" loading="lazy" decoding="async" width="960" height="1200">
+          <img src="assets/img/do-talk.jpg?v=20" alt="متحدثين على المسرح بجلسة عن الواقع الافتراضي" loading="lazy" decoding="async" width="960" height="1200">
           <figcaption><span class="act__n">02</span><b><span data-l="ar" lang="ar">محاضرات وجلسات</span><span data-l="en" lang="en">Talks &amp; sessions</span></b><small><span data-l="ar" lang="ar">جلسة <bdi>Gaming in Virtual Reality</bdi></span><span data-l="en" lang="en">A “Gaming in Virtual Reality” session</span></small></figcaption>
         </figure>
       </li>
       <li class="act" data-anim="up">
         <figure>
-          <img src="assets/img/workshop.jpg?v=19" alt="ملصق ورشة هندسة الأوامر (Prompt Engineering)" loading="lazy" decoding="async" width="960" height="1200">
+          <img src="assets/img/workshop.jpg?v=20" alt="ملصق ورشة هندسة الأوامر (Prompt Engineering)" loading="lazy" decoding="async" width="960" height="1200">
           <figcaption><span class="act__n">03</span><b><span data-l="ar" lang="ar">ورشات ودورات</span><span data-l="en" lang="en">Workshops &amp; courses</span></b><small><span data-l="ar" lang="ar">ورشة هندسة الأوامر</span><span data-l="en" lang="en">The Prompt Engineering workshop</span></small></figcaption>
         </figure>
       </li>
       <li class="act" data-anim="up">
         <figure>
-          <img src="assets/img/do-hackathon.jpg?v=19" alt="فريق Palm Guard من جامعة البترا مع شيك المركز الثاني والدروع بمسابقة جامعة عمّان العربية للروبوتات والذكاء الاصطناعي" loading="lazy" decoding="async" width="960" height="1200">
+          <img src="assets/img/do-hackathon.jpg?v=20" alt="فريق Palm Guard من جامعة البترا مع شيك المركز الثاني والدروع بمسابقة جامعة عمّان العربية للروبوتات والذكاء الاصطناعي" loading="lazy" decoding="async" width="960" height="1200">
           <figcaption><span class="act__n">04</span><b><span data-l="ar" lang="ar">مسابقات وهاكاثونات</span><span data-l="en" lang="en">Competitions &amp; hackathons</span></b><small><span data-l="ar" lang="ar">المركز الثاني بمسابقة جامعة عمّان العربية للروبوتات والذكاء الاصطناعي 2026</span><span data-l="en" lang="en">2nd place, Full Robot Track, Amman Arab University Robotics and AI Competition 2026</span></small></figcaption>
         </figure>
       </li>
       <li class="act" data-anim="up">
         <figure>
-          <img src="assets/img/do-prize.jpg?v=19" alt="كأس المركز الأول بـ IEEE Sustainable Tech Hackathon 2025 وعليه شعار جامعة البترا" loading="lazy" decoding="async" width="960" height="1200">
+          <img src="assets/img/do-prize.jpg?v=20" alt="كأس المركز الأول بـ IEEE Sustainable Tech Hackathon 2025 وعليه شعار جامعة البترا" loading="lazy" decoding="async" width="960" height="1200">
           <figcaption><span class="act__n">05</span><b><span data-l="ar" lang="ar">جوائز</span><span data-l="en" lang="en">Prizes</span></b><small><span data-l="ar" lang="ar">كأس المركز الأول بـ <bdi>IEEE Sustainable Tech Hackathon 2025</bdi></span><span data-l="en" lang="en">First-place cup, IEEE Sustainable Tech Hackathon 2025</span></small></figcaption>
         </figure>
       </li>

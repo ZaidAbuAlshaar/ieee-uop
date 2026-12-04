@@ -202,7 +202,7 @@
 
   /* ---------- bar + dock ---------- */
   var bar = document.querySelector('.bar'), dock = document.getElementById('dock');
-  var heroCta = document.querySelector('.hero .btn--main');
+  var heroCta = document.querySelector('.lan--hero .badge');
   var joinSec = document.getElementById('join');
   function onScroll() {
     bar.classList.toggle('is-scrolled', scrollY > 8);
