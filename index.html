@@ -17,10 +17,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/readex-pro-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20">
+<link rel="stylesheet" href="assets/css/site.css?v=21">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__siteOk)document.documentElement.classList.remove('js');},2500);(function(){try{var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}})();</script>
-<script src="site.config.js?v=20" defer></script>
-<script src="assets/js/site.js?v=20" defer></script>
+<script src="site.config.js?v=21" defer></script>
+<script src="assets/js/site.js?v=21" defer></script>
 </head>
 <body>
 
@@ -35,6 +35,10 @@
   <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.9l10.2-6.5a1 1 0 0 0 0-1.7L9.5 4.6A1 1 0 0 0 8 5.5Z"/></symbol>
   <symbol id="i-replay" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.3 6-5.3s5.4 2 6 5.3"/><circle cx="17" cy="9" r="2.5"/><path d="M16.2 14.3c2.6.1 4.3 1.8 4.8 4.6"/></g></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6v4.2c1.4 1.5 3.4 2.2 5.5 2.2s4.1-.7 5.5-2.2v-4.2"/><path d="M21.5 9.5v5"/></g></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5a3 3 0 0 0 3 4.2M16.5 6h3a3 3 0 0 1-3 4.2"/><path d="M12 13.5V17M8.5 20h7M9.5 17h5v3h-5z"/></g></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.6 8.6a1.5 1.5 0 0 1 0 2.1l-6.2 6.2a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8.2" cy="8.2" r="1.6"/></g></symbol>
 </svg>
 
 <header class="bar">
@@ -48,19 +52,18 @@
 
 <main id="top">
 
-  <!-- HERO -->
+  <!-- HERO: the film fills the phone, its colours light the page around it -->
   <section class="hero" aria-labelledby="h-title">
+    <canvas class="hero__glow" id="glow" width="12" height="15" aria-hidden="true"></canvas>
     <div class="hero__stage">
     <div class="hero__media" data-anim="media">
       <video id="promo" class="hero__video" autoplay playsinline muted preload="auto"
-             poster="assets/video/poster.jpg?v=20" aria-label="فيديو تعريفي عن IEEE">
+             poster="assets/video/poster.jpg?v=21" aria-label="فيديو تعريفي عن IEEE">
         <source src="assets/video/ieee-uop.mp4?v=20" type="video/mp4">
       </video>
+      <!-- after the film: the Treasury comes up, the music comes back, the badge drops on its lanyard -->
       <div class="endov" id="endov" aria-hidden="true">
-        <div class="endov__bar">
-          <button class="endov__lnk" type="button" id="againBtn" tabindex="-1"><svg aria-hidden="true" focusable="false" class="ico"><use href="#i-replay"/></svg><span data-l="ar" lang="ar">من الأول</span><span data-l="en" lang="en">Watch again</span></button>
-          <a class="endov__lnk" href="#about" tabindex="-1"><span data-l="ar" lang="ar">انزل لتحت</span><span data-l="en" lang="en">Scroll down</span><svg aria-hidden="true" focusable="false" class="ico ico--down"><use href="#i-arrow"/></svg></a>
-        </div>
+        <div class="endov__petra" aria-hidden="true"></div>
         <div class="lan lan--end" aria-hidden="false">
           <span class="lan__strap" aria-hidden="true"><b>IEEE</b></span><span class="lan__clip" aria-hidden="true"></span>
           <a class="badge" data-link="join" href="https://www.ieee.org/membership-application/public/join.html" target="_blank" rel="noopener" tabindex="-1">
@@ -71,22 +74,29 @@
               <strong><span data-l="ar" lang="ar">اسمك هون</span><span data-l="en" lang="en">Your name here</span></strong>
               <em><span data-l="ar" lang="ar">من طلبة جامعة البترا</span><span data-l="en" lang="en">UoP student</span></em>
             </span>
-            <span class="badge__ft"><span data-l="ar" lang="ar">سجّل عضويتك</span><span data-l="en" lang="en">Join IEEE</span>
+            <span class="badge__ft"><span data-l="ar" lang="ar">سجّل الآن</span><span data-l="en" lang="en">Join now</span>
               <svg aria-hidden="true" focusable="false" class="ico ico--dir"><use href="#i-arrow"/></svg></span>
           </a>
         </div>
+        <div class="endov__bar">
+          <button class="endov__lnk" type="button" id="againBtn" tabindex="-1"><svg aria-hidden="true" focusable="false" class="ico"><use href="#i-replay"/></svg><span data-l="ar" lang="ar">من الأول</span><span data-l="en" lang="en">Watch again</span></button>
+          <a class="endov__lnk" href="#about" tabindex="-1"><span data-l="ar" lang="ar">انزل لتحت</span><span data-l="en" lang="en">Scroll down</span><svg aria-hidden="true" focusable="false" class="ico ico--down"><use href="#i-arrow"/></svg></a>
+        </div>
+        <span class="endov__cr" lang="en">Photo: Vyacheslav Argenberg · CC BY 4.0</span>
+      </div>
+      <div class="vctl">
+        <button class="pp" type="button" id="ppBtn" aria-label="إيقاف الفيديو مؤقتًا"><svg aria-hidden="true" focusable="false" class="ico"><use href="#i-pause"/></svg></button>
+        <button class="snd" type="button" id="sndBtn" aria-pressed="false">
+          <svg aria-hidden="true" focusable="false" class="ico"><use href="#i-mute"/></svg>
+          <span data-l="ar" lang="ar">شغّل الصوت</span><span data-l="en" lang="en">Sound on</span>
+        </button>
       </div>
     </div>
-    <div class="vctl">
-      <button class="pp" type="button" id="ppBtn" aria-label="إيقاف الفيديو مؤقتًا"><svg aria-hidden="true" focusable="false" class="ico"><use href="#i-pause"/></svg></button>
-      <button class="snd" type="button" id="sndBtn" aria-pressed="false">
-        <svg aria-hidden="true" focusable="false" class="ico"><use href="#i-mute"/></svg>
-        <span data-l="ar" lang="ar">شغّل الصوت</span><span data-l="en" lang="en">Sound on</span>
-      </button>
     </div>
-    </div>
+    <audio id="outro" preload="none" src="assets/audio/outro.m4a?v=21"></audio>
 
     <div class="hero__copy">
+      <p class="kick" data-anim="up" lang="en">IEEE · UNIVERSITY OF PETRA</p>
       <h1 id="h-title" class="hero__title" data-anim="words">
         <span data-l="ar" lang="ar">فرع <b class="hl">IEEE</b> الطلابي في جامعة البترا</span>
         <span data-l="en" lang="en">IEEE University of Petra <b class="hl">Student Branch</b></span>
@@ -95,26 +105,15 @@
         <span data-l="ar" lang="ar">مجتمع طلابي بجامعة البترا، وجزء من أكبر منظمة تقنية مهنية بالعالم. ورش، هاكاثونات، مسابقات، وناس بتحب تبني.</span>
         <span data-l="en" lang="en">A student community at the University of Petra, and part of the world’s largest technical professional organization. Workshops, hackathons, competitions, and people who like to build.</span>
       </p>
-      <div class="cta cta--badge" data-anim="up">
-        <div class="lan lan--hero" aria-hidden="false">
-          <span class="lan__strap" aria-hidden="true"><b>IEEE</b></span><span class="lan__clip" aria-hidden="true"></span>
-          <a class="badge" data-link="join" href="https://www.ieee.org/membership-application/public/join.html" target="_blank" rel="noopener">
-            <span class="badge__slot" aria-hidden="true"></span>
-            <span class="badge__hd"><img src="assets/img/logo-uop-sb.png" alt="" width="779" height="250"></span>
-            <span class="badge__who">
-              <small lang="en">STUDENT MEMBER</small>
-              <strong><span data-l="ar" lang="ar">اسمك هون</span><span data-l="en" lang="en">Your name here</span></strong>
-              <em><span data-l="ar" lang="ar">من طلبة جامعة البترا</span><span data-l="en" lang="en">University of Petra student</span></em>
-            </span>
-            <span class="badge__ft"><span data-l="ar" lang="ar">سجّل عضويتك الطلابية</span><span data-l="en" lang="en">Join IEEE as a student</span>
-              <svg aria-hidden="true" focusable="false" class="ico ico--dir"><use href="#i-arrow"/></svg></span>
-          </a>
-        </div>
-        <p class="tlinks">
-          <a data-link="instagram" href="#" target="_blank" rel="noopener" hidden><span data-l="ar" lang="ar">انستغرام</span><span data-l="en" lang="en">Instagram</span> <small dir="ltr" data-ig-handle>@ieee.uop</small></a>
-          <a href="#contact"><span data-l="ar" lang="ar">احكي معنا على واتساب</span><span data-l="en" lang="en">Talk to us on WhatsApp</span></a>
-        </p>
+      <div class="hcta" data-anim="up">
+        <a class="hbtn hbtn--main" id="heroJoin" data-link="join" href="https://www.ieee.org/membership-application/public/join.html" target="_blank" rel="noopener">
+          <span data-l="ar" lang="ar">سجّل عضويتك</span><span data-l="en" lang="en">Join IEEE</span>
+          <svg aria-hidden="true" focusable="false" class="ico ico--dir"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="hbtn hbtn--ghost" href="#contact"><svg aria-hidden="true" focusable="false" class="ico"><use href="#i-wa"/></svg><span data-l="ar" lang="ar">واتساب</span><span data-l="en" lang="en">WhatsApp</span></a>
+        <a class="hbtn hbtn--ghost hbtn--ic" data-link="instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram" hidden><svg aria-hidden="true" focusable="false" class="ico"><use href="#i-ig"/></svg></a>
       </div>
+      <p class="mini" data-anim="up"><span data-l="ar" lang="ar">ورش <i>·</i> هاكاثونات <i>·</i> مسابقات <i>·</i> جوائز</span><span data-l="en" lang="en">Workshops <i>·</i> Hackathons <i>·</i> Competitions <i>·</i> Prizes</span></p>
     </div>
   </section>
 
@@ -143,29 +142,47 @@
     </p>
   </section>
 
-  <!-- WHY JOIN -->
+  <!-- WHY JOIN: a membership "settings" panel; the perks switch on as it comes into view -->
   <section class="sec" id="why" aria-labelledby="h-why">
     <div class="sec__head" data-anim="rule">
       <h2 id="h-why"><span data-l="ar" lang="ar">ليش العضوية الطلابية؟</span><span data-l="en" lang="en">Why student membership?</span></h2>
     </div>
-    <ol class="perks">
-      <li data-anim="up">
-        <h3><span data-l="ar" lang="ar">شبكة علاقات</span><span data-l="en" lang="en">Network</span></h3>
-        <p><span data-l="ar" lang="ar">طلاب وخبراء ومرشدين من كل العالم، ونشاطات ولقاءات محلية.</span><span data-l="en" lang="en">Students, experts and mentors worldwide, plus local activities and meet‑ups.</span></p>
-      </li>
-      <li data-anim="up">
-        <h3><span data-l="ar" lang="ar">مهارات بتنحسب</span><span data-l="en" lang="en">Skills that count</span></h3>
-        <p><span data-l="ar" lang="ar">كورسات وسيمينارات وشهادات، وآخر التوجهات والدراسات بمجالك.</span><span data-l="en" lang="en">Courses, seminars and certifications, and the latest trends and studies in your field.</span></p>
-      </li>
-      <li data-anim="up">
-        <h3><span data-l="ar" lang="ar">جوائز ومنح</span><span data-l="en" lang="en">Awards &amp; grants</span></h3>
-        <p><span data-l="ar" lang="ar">جوائز طلابية، منح ودعم، وندوات وفعاليات مجانية.</span><span data-l="en" lang="en">Student awards, scholarships and grants, and free webinars and events.</span></p>
-      </li>
-      <li data-anim="up">
-        <h3><span data-l="ar" lang="ar">أسعار طلاب</span><span data-l="en" lang="en">Student rates</span></h3>
-        <p><span data-l="ar" lang="ar">خصومات على منتجات وخدمات، وأسعار خاصة للطلاب بالفعاليات والمؤتمرات.</span><span data-l="en" lang="en">Discounts on products and services, and student rates for events and conferences.</span></p>
-      </li>
-    </ol>
+    <div class="why">
+      <p class="why__lede" data-anim="up"><span data-l="ar" lang="ar">عضويتك بتفتح لك <span class="hl">أربع أبواب.</span> شغّلها وشوف.</span><span data-l="en" lang="en">Membership opens <span class="hl">four doors.</span> Switch them on.</span></p>
+      <div class="unlock" id="unlock" data-anim="up">
+        <div class="unlock__top">
+          <span class="unlock__av" aria-hidden="true"><img src="assets/img/logo-uop-sb-white.png" alt="" width="779" height="250"></span>
+          <span class="unlock__who"><b><span data-l="ar" lang="ar">عضوية طالب IEEE</span><span data-l="en" lang="en">IEEE Student Membership</span></b><small lang="en">STUDENT MEMBER</small></span>
+          <span class="unlock__count" aria-live="polite"><bdi dir="ltr"><b id="ucount">0</b>/4</bdi> <span data-l="ar" lang="ar">مفعّل</span><span data-l="en" lang="en">on</span></span>
+        </div>
+        <ul class="unlock__list">
+          <li><button class="perk" type="button" role="switch" aria-checked="false">
+            <span class="perk__ic" style="--c:#00629B"><svg aria-hidden="true" focusable="false"><use href="#i-net"/></svg></span>
+            <span class="perk__tx"><b><span data-l="ar" lang="ar">شبكة علاقات</span><span data-l="en" lang="en">Network</span></b><small><span data-l="ar" lang="ar">طلاب وخبراء ومرشدين من كل العالم، ونشاطات ولقاءات محلية.</span><span data-l="en" lang="en">Students, experts and mentors worldwide, plus local activities and meet‑ups.</span></small></span>
+            <span class="sw" aria-hidden="true"><i></i></span>
+          </button></li>
+          <li><button class="perk" type="button" role="switch" aria-checked="false">
+            <span class="perk__ic" style="--c:#0089B8"><svg aria-hidden="true" focusable="false"><use href="#i-cap"/></svg></span>
+            <span class="perk__tx"><b><span data-l="ar" lang="ar">مهارات بتنحسب</span><span data-l="en" lang="en">Skills that count</span></b><small><span data-l="ar" lang="ar">كورسات وسيمينارات وشهادات، وآخر التوجهات والدراسات بمجالك.</span><span data-l="en" lang="en">Courses, seminars and certifications, and the latest trends and studies in your field.</span></small></span>
+            <span class="sw" aria-hidden="true"><i></i></span>
+          </button></li>
+          <li><button class="perk" type="button" role="switch" aria-checked="false">
+            <span class="perk__ic" style="--c:#843C3C"><svg aria-hidden="true" focusable="false"><use href="#i-cup"/></svg></span>
+            <span class="perk__tx"><b><span data-l="ar" lang="ar">جوائز ومنح</span><span data-l="en" lang="en">Awards &amp; grants</span></b><small><span data-l="ar" lang="ar">جوائز طلابية، منح ودعم، وندوات وفعاليات مجانية.</span><span data-l="en" lang="en">Student awards, scholarships and grants, and free webinars and events.</span></small></span>
+            <span class="sw" aria-hidden="true"><i></i></span>
+          </button></li>
+          <li><button class="perk" type="button" role="switch" aria-checked="false">
+            <span class="perk__ic" style="--c:#002855"><svg aria-hidden="true" focusable="false"><use href="#i-tag"/></svg></span>
+            <span class="perk__tx"><b><span data-l="ar" lang="ar">أسعار طلاب</span><span data-l="en" lang="en">Student rates</span></b><small><span data-l="ar" lang="ar">خصومات على منتجات وخدمات، وأسعار خاصة للطلاب بالفعاليات والمؤتمرات.</span><span data-l="en" lang="en">Discounts on products and services, and student rates for events and conferences.</span></small></span>
+            <span class="sw" aria-hidden="true"><i></i></span>
+          </button></li>
+        </ul>
+        <a class="unlock__cta" data-link="join" href="https://www.ieee.org/membership-application/public/join.html" target="_blank" rel="noopener">
+          <span data-l="ar" lang="ar">فعّلها بجد: سجّل عضويتك</span><span data-l="en" lang="en">Make it real: join IEEE</span>
+          <svg aria-hidden="true" focusable="false" class="ico ico--dir"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </div>
     <p class="src" data-anim="up">
       <span data-l="ar" lang="ar">حسب صفحة العضوية الرسمية:</span><span data-l="en" lang="en">From the official membership page:</span>
       <a data-link="joinInfo" href="https://www.ieee.org/membership/join#id-7311-Students-" target="_blank" rel="noopener">ieee.org/membership/join</a>

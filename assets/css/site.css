@@ -123,35 +123,95 @@ html[dir="rtl"] .num{text-align:right}
 .src{margin:14px 0 0;font-size:13px;color:var(--muted)}
 .src a{color:var(--blue);text-underline-offset:3px}
 
-/* perks */
-.perks{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:p}
-.perks li{position:relative;padding:16px 18px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);counter-increment:p}
-.perks li::before{content:"0" counter(p);position:absolute;inset-inline-end:16px;top:16px;font:700 12px/1 "Montserrat",sans-serif;color:#7489A0;letter-spacing:.06em}
-.perks h3{margin:0 0 4px;font:600 18px/1.35 var(--head)}
-html[lang="ar"] .perks h3{font-weight:600}
-.perks p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
+/* ---------- why join: a membership "settings" panel (Zaid: "as UI, buttons and shapes", 4/12) ---------- */
+.why{display:grid;gap:18px}
+.why__lede{margin:0;font:700 clamp(23px,6.4vw,40px)/1.4 var(--head);color:var(--ink);max-width:18ch;text-wrap:balance}
+html[lang="ar"] .why__lede{line-height:1.6}
+.why__lede .hl{color:var(--blue)}
+.unlock{border-radius:22px;background:#F2F5F9;border:1px solid var(--line);padding:6px 6px 8px;box-shadow:0 34px 60px -44px rgba(0,40,85,.55)}
+.unlock__top{display:flex;align-items:center;gap:12px;padding:10px 10px 12px}
+.unlock__av{flex:none;width:44px;height:44px;border-radius:12px;background:var(--navy);display:grid;place-items:center}
+.unlock__av img{width:82%;height:auto}
+.unlock__who{min-width:0}
+.unlock__who b{display:block;font:700 16px/1.3 var(--head)}
+.unlock__who small{display:block;margin-top:5px;font:700 10px/1 Montserrat,sans-serif;letter-spacing:2px;color:var(--blue)}
+.unlock__count{flex:none;margin-inline-start:auto;display:inline-flex;gap:5px;align-items:baseline;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);
+  font:600 13px/1 var(--text);color:var(--muted);transition:background .35s,color .35s,border-color .35s}
+.unlock__count bdi{font:700 13px/1 Montserrat,sans-serif}
+.unlock.is-full .unlock__count{background:#E8F3FA;color:var(--blue);border-color:#C9E2F1}
+.unlock__list{list-style:none;margin:0;padding:0;background:#fff;border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.unlock__list li+li{border-top:1px solid var(--line)}
+.perk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;margin:0;padding:14px;border:0;background:none;
+  font:inherit;color:inherit;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s}
+.perk:hover{background:#F8FAFC}
+.perk:active{background:var(--tint)}
+.perk:focus-visible{outline-offset:-3px}
+.perk__ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;background:#B9C4D0;
+  transform:scale(.9);transition:background .35s var(--ease),transform .45s var(--pop)}
+.perk__ic svg{width:22px;height:22px}
+.perk__tx b{display:block;font:600 16.5px/1.35 var(--head);color:var(--muted);transition:color .3s}
+.perk__tx small{display:block;margin-top:2px;font-size:14px;line-height:1.55;color:var(--muted)}
+.sw{position:relative;flex:none;width:50px;height:30px;border-radius:999px;background:#D3DBE4;transition:background .3s var(--ease)}
+.sw i{position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(11,29,51,.28);transition:transform .38s var(--pop)}
+.perk[aria-checked="true"] .sw{background:var(--blue)}
+.perk[aria-checked="true"] .sw i{transform:translateX(20px)}
+html[dir="rtl"] .perk[aria-checked="true"] .sw i{transform:translateX(-20px)}
+.perk[aria-checked="true"] .perk__ic{background:var(--c);transform:none}
+.perk[aria-checked="true"] .perk__tx b{color:var(--ink)}
+.unlock__cta{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 2px 0;min-height:54px;border-radius:14px;background:var(--navy);color:#fff;
+  text-decoration:none;font:700 16px/1.2 var(--text);transition:transform .25s var(--pop),background .35s}
+.unlock__cta .ico{width:18px;height:18px}
+.unlock.is-full .unlock__cta{background:var(--blue);animation:ready .8s var(--pop)}
+@keyframes ready{45%{transform:scale(1.035)}}
+.unlock__cta:active{transform:scale(.98)}
+@media (min-width:900px){
+  .why{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}
+  .why__lede{font-size:clamp(30px,3.4vw,44px)}
+}
 
-/* ---------- hero over the Treasury (real photo, CC BY 4.0, credited on the photo) ---------- */
-.bar{background:rgba(0,30,62,.92)}
+/* ---------- hero: cinema; the film fills the phone and its colours light the page (Zaid picked H2, 4/12) ---------- */
+.bar{background:rgba(0,26,57,.9)}
 .bar.is-scrolled{border-bottom-color:rgba(255,255,255,.08)}
 .lang{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26);color:#fff}
-.hero{position:relative;isolation:isolate;color:#fff;padding-bottom:50px}
-.hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);
-  background:linear-gradient(180deg,rgba(0,26,56,.42),rgba(0,26,56,.70) 55%,rgba(0,26,56,.95)),url(../img/petra-hero-900.jpg) center 30%/cover #001A38}
-.hero::after{content:"Photo: Vyacheslav Argenberg · CC BY 4.0";position:absolute;bottom:12px;inset-inline-start:var(--pad);
-  font:500 10.5px/1 "Montserrat",sans-serif;color:rgba(255,255,255,.5);direction:ltr}
+.hero{position:relative;isolation:isolate;overflow:hidden;max-width:none;margin:0;padding:0 0 34px;color:#fff;background:#001A39}
+.hero__glow{position:absolute;z-index:-2;left:-20%;top:-8%;width:140%;height:82%;filter:blur(36px) saturate(1.6);opacity:.9;transform:translateZ(0)}
+.hero::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,26,57,0) 45%,rgba(0,26,57,.6) 74%,#001A39 98%)}
+.hero__media{position:relative;aspect-ratio:4/5;overflow:hidden;background:#001A39;border-radius:0;box-shadow:none;
+  -webkit-mask-image:linear-gradient(#000 87%,transparent);mask-image:linear-gradient(#000 87%,transparent)}
+.hero__video{width:100%;height:100%;object-fit:cover}
+.hero__copy{position:relative;margin-top:-6px;padding:0 var(--pad)}
+.kick{display:none;margin:0 0 8px;font:700 11.5px/1 "Montserrat",sans-serif;letter-spacing:.22em;color:#E9C9A3;direction:ltr;text-align:left}
+html[dir="rtl"] .kick{text-align:right}
 .hero .hero__title{color:#fff}
 .hero .hl{color:#5FD3F3}
-.hero .lede{color:rgba(255,255,255,.8)}
-.hero .btn--main{--bg:#fff;--fg:var(--navy)}
-.hero .btn--main:hover{--bg:#E6F0F7}
-.hero .btn--ghost{--bg:rgba(255,255,255,.1);--fg:#fff;border-color:rgba(255,255,255,.26)}
-.hero .btn--ghost:hover{--bg:rgba(255,255,255,.18)}
-.hero__media{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 50px -20px rgba(0,0,0,.6)}
+.hero .lede{display:none;color:rgba(255,255,255,.78)}
+.hcta{display:flex;gap:10px;margin-top:18px}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 14px;white-space:nowrap;border-radius:14px;text-decoration:none;
+  font:700 16px/1.2 var(--text);-webkit-tap-highlight-color:transparent;transition:transform .25s var(--pop),background .25s}
+.hbtn .ico{width:19px;height:19px}
+.hbtn--main{flex:1;background:#fff;color:var(--navy);box-shadow:0 16px 34px -16px rgba(0,0,0,.7)}
+.hbtn--main:hover{background:#E6F0F7}
+.hbtn--ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.hbtn--ghost:hover{background:rgba(255,255,255,.18)}
+.hbtn--ic{width:52px;padding:0}
+.hbtn:active{transform:scale(.97)}
+.hbtn--main .ico{transition:transform .3s var(--ease)}
+html[dir="rtl"] .hbtn--main:hover .ico--dir{transform:scaleX(-1) translateX(4px)}
+.mini{margin:14px 0 0;font:600 13.5px/1.4 var(--text);color:rgba(255,255,255,.7)}
+.mini i{font-style:normal;margin:0 5px;opacity:.55}
 @media (min-width:900px){
-  .hero{padding-top:40px;padding-bottom:64px}
-  .hero::before{background-image:linear-gradient(var(--hero-dir,90deg),rgba(0,26,56,.92),rgba(0,26,56,.74) 50%,rgba(0,26,56,.52)),url(../img/petra-hero-1600.jpg);background-position:center 32%}
-  html[dir="rtl"] .hero::before{--hero-dir:270deg}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:center;
+    padding:44px max(32px,calc(50vw - 580px)) 60px;min-height:min(calc(100svh - 66px),900px)}
+  .hero__glow{left:-6%;top:-12%;width:112%;height:124%;opacity:.8}
+  .hero::after{background:linear-gradient(var(--hd,90deg),rgba(0,26,57,.82),rgba(0,26,57,.35) 55%,rgba(0,26,57,.15))}
+  html[dir="rtl"] .hero::after{--hd:270deg}
+  .hero__stage{order:2}
+  .hero__media{height:min(calc(100svh - 170px),740px);width:auto;border-radius:10px;-webkit-mask-image:none;mask-image:none;
+    box-shadow:0 0 0 1px rgba(255,255,255,.1),0 50px 120px -30px rgba(0,0,0,.75)}
+  .hero__copy{margin:0;padding:0}
+  .hero .lede{display:block}
+  .hcta{max-width:520px;margin-top:24px}
+  .kick{display:block;font-size:12.5px}
 }
 
 /* what we do: big line + photo reel (swipe on phones, grid on wider screens) */
@@ -263,9 +323,6 @@ html[dir="rtl"]{--origin:right}
   :root{--pad:32px}
   body{font-size:17px}
   .bar__brand img{height:46px}
-  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;padding-top:28px}
-  .hero__stage{order:2}
-  .hero__copy{padding:0}
   .stats{grid-template-columns:repeat(3,1fr)}
   .stat,.stat:nth-child(odd),.stat:nth-child(even){padding:20px 18px 18px;border-inline-end:1px solid var(--line)}
   .stat:nth-child(3n){border-inline-end:0}
@@ -278,13 +335,15 @@ html[dir="rtl"]{--origin:right}
   .foot{padding-bottom:40px}
 }
 
-/* ---------- video controls sit under the video, never on top of its captions ---------- */
-.vctl{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+/* ---------- video controls: small glass pills in the film's top corner ---------- */
+.vctl{position:absolute;top:22px;inset-inline-end:12px;z-index:3;display:flex;gap:8px;margin:0}
+html[dir="rtl"] .vctl{flex-direction:row-reverse}
 .vctl .pp,.vctl .snd{position:static;inset:auto}
-.vctl .pp[hidden]{display:grid!important;visibility:hidden}
+.vctl .snd{min-height:36px;padding:8px 12px;font-size:12.5px}
+.vctl .pp{width:36px;height:36px}
+.vctl .pp[hidden]{display:none!important}
 
-/* ---------- the join badge: a conference badge on an IEEE lanyard (Zaid picked "B", 4/12) ---------- */
-.cta--badge{display:block;margin-top:10px}
+/* ---------- the join badge: a conference badge on an IEEE lanyard ---------- */
 .lan{--w:236px;position:relative;width:var(--w);margin-inline:auto;padding-top:60px;transform-origin:50% 0}
 .lan__strap{position:absolute;top:0;left:50%;width:30px;margin-left:-15px;height:66px;background:#00629B;
   background-image:repeating-linear-gradient(0deg,transparent 0 12px,rgba(255,255,255,.18) 12px 13px);
@@ -296,11 +355,11 @@ html[dir="rtl"]{--origin:right}
 .badge__slot{display:block;width:44px;height:8px;border-radius:5px;background:#001A38;opacity:.85;margin:10px auto 0}
 .badge__hd{display:flex;justify-content:center;margin:12px 16px 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .badge__hd img{height:30px;width:auto}
-.badge__who{display:block;padding:16px 18px 0;text-align:center}
+.badge__who{display:block;padding:14px 18px 0;text-align:center}
 .badge__who small{display:block;font:700 10px/1 Montserrat,sans-serif;letter-spacing:2.5px;color:var(--blue)}
-.badge__who strong{display:block;margin-top:10px;font:700 25px/1.25 var(--text)}
+.badge__who strong{display:block;margin-top:10px;font:700 clamp(19px,5.6vw,24px)/1.25 var(--text);white-space:nowrap}
 .badge__who em{display:block;margin-top:4px;font:400 13px/1.4 var(--text);color:var(--muted);font-style:normal}
-.badge__ft{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:16px;padding:14px 12px;background:var(--blue);color:#fff;font:700 16px/1.2 var(--text)}
+.badge__ft{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;padding:14px 12px;background:var(--blue);color:#fff;font:700 17px/1.2 var(--text)}
 .badge__ft .ico{width:18px;height:18px;transition:transform .3s var(--ease)}
 html[dir="rtl"] .badge__ft .ico{transform:scaleX(-1)}
 .badge:hover{transform:translateY(-3px);box-shadow:0 28px 46px -16px rgba(0,0,0,.7)}
@@ -308,33 +367,46 @@ html[dir="rtl"] .badge__ft .ico{transform:scaleX(-1)}
 html[dir="rtl"] .badge:hover .badge__ft .ico{transform:scaleX(-1) translateX(4px)}
 .badge:focus-visible{outline:3px solid #5FD3F3;outline-offset:4px}
 .badge:active{transform:scale(.98)}
-.lan--hero{animation:sway 5.5s ease-in-out infinite alternate}
-@keyframes sway{from{transform:rotate(-2.6deg)}to{transform:rotate(1.2deg)}}
-.tlinks{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0}
-.tlinks a{font:600 15px/1.4 var(--text);color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px;text-decoration-color:rgba(255,255,255,.4);transition:text-decoration-color .2s}
-.tlinks a:hover{text-decoration-color:#5FD3F3}
-.tlinks small{font:600 13px/1 Montserrat,sans-serif;color:rgba(255,255,255,.6)}
+.badge::after{content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-130%);
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%)}
 
-/* end of the video: the badge drops in on its lanyard; replay and scroll are small links in the corners */
-.endov{position:absolute;inset:0;display:flex;flex-direction:column;padding:16px 18px;background:rgba(0,26,56,.78);
-  opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s linear .35s}
+/* ---------- end of the film: the Treasury rises out of the dark, the music comes back, the badge drops ---------- */
+.endov{position:absolute;inset:0;z-index:2;background:#001A39;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s linear .5s}
 .endov.is-on{opacity:1;visibility:visible;transition:opacity .5s var(--ease)}
-.endov__bar{display:flex;justify-content:space-between;position:relative;z-index:2}
-.endov__lnk{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 6px;border:0;background:none;cursor:pointer;
-  font:500 14px/1 var(--text);color:rgba(255,255,255,.78);text-decoration:none;border-radius:8px}
-.endov__lnk:hover{color:#fff}
+.endov__petra{position:absolute;inset:0;overflow:hidden}
+.endov__petra::before{content:"";position:absolute;inset:-2%;background:var(--petra-img,none) 50% 34%/cover #001A39;opacity:0;transform:scale(1.18)}
+.endov__petra::after{content:"";position:absolute;inset:0;background:#001A39;opacity:1}
+.endov.is-on .endov__petra::before{animation:petraIn 3.6s cubic-bezier(.2,.65,.2,1) .05s both}
+.endov.is-on .endov__petra::after{animation:dawn 3s cubic-bezier(.4,0,.2,1) .2s both}
+@keyframes petraIn{0%{opacity:0;transform:scale(1.18)}25%{opacity:1}100%{opacity:1;transform:scale(1.02)}}
+@keyframes dawn{0%{opacity:1}100%{opacity:.16}}
+.endov::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,26,57,.5),rgba(0,26,57,0) 30%,rgba(0,26,57,0) 58%,rgba(0,26,57,.85) 86%)}
+.lan--end{--w:min(228px,60%);z-index:3;transform:translateY(-140%)}
+.endov.is-on .lan--end{animation:drop 1.15s var(--ease) 1.15s both,sway2 5.5s ease-in-out 2.3s infinite alternate}
+.endov.is-on .lan--end .badge::after{animation:shine 1s ease-in-out 2.5s both}
+@keyframes drop{0%{transform:translateY(-140%) rotate(0)}38%{transform:translateY(0) rotate(-7deg)}58%{transform:rotate(4.5deg)}76%{transform:rotate(-2.4deg)}90%{transform:rotate(1deg)}100%{transform:rotate(-.6deg)}}
+@keyframes sway2{from{transform:rotate(-.6deg)}to{transform:rotate(1.8deg)}}
+@keyframes shine{to{transform:translateX(130%)}}
+.endov__bar{position:absolute;z-index:3;inset-inline:12px;bottom:12.5%;display:flex;justify-content:space-between;opacity:0}
+.endov.is-on .endov__bar{animation:barIn .6s var(--ease) 2.3s both}
+@keyframes barIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.endov__lnk{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border:0;border-radius:999px;cursor:pointer;
+  background:rgba(0,26,57,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:600 13.5px/1 var(--text);color:#fff;text-decoration:none}
+.endov__lnk:hover{background:rgba(0,26,57,.7)}
 .endov__lnk .ico{width:16px;height:16px}
 .ico--down{transform:rotate(90deg)}
-.lan--end{--w:min(236px,70%);margin-top:-6px;transform:translateY(-130%)}
-.endov.is-on .lan--end{animation:drop 1.1s var(--ease) .15s both}
-@keyframes drop{0%{transform:translateY(-130%) rotate(0)}38%{transform:translateY(0) rotate(-7deg)}58%{transform:rotate(4.5deg)}76%{transform:rotate(-2.4deg)}90%{transform:rotate(1deg)}100%{transform:rotate(-.6deg)}}
-.lan--end .badge__who strong{font-size:clamp(19px,5.6vw,24px);white-space:nowrap}
+.endov__cr{position:absolute;z-index:3;bottom:calc(12.5% - 26px);inset-inline:0;text-align:center;font:500 10px/1 Montserrat,sans-serif;color:rgba(255,255,255,.5);opacity:0}
+.endov.is-on .endov__cr{animation:barIn .6s var(--ease) 2.3s both}
 @media (min-width:900px){
-  .lan--hero{margin-inline:0}
-  .tlinks{justify-content:flex-start}
   .lan--end{--w:250px}
+  .endov__bar{bottom:44px}
+  .endov__cr{bottom:16px}
 }
 @media (prefers-reduced-motion:reduce){
-  .lan--hero{animation:none;transform:rotate(-2deg)}
-  .endov.is-on .lan--end{animation:none;transform:none}
+  .endov.is-on .lan--end,.endov.is-on .endov__petra::before,.endov.is-on .endov__petra::after,.endov.is-on .endov__bar,.endov.is-on .endov__cr,.endov.is-on .lan--end .badge::after{animation:none}
+  .endov.is-on .endov__petra::before{opacity:1;transform:none}
+  .endov.is-on .endov__petra::after{opacity:.16}
+  .endov.is-on .lan--end{transform:none}
+  .endov.is-on .endov__bar,.endov.is-on .endov__cr{opacity:1}
+  .perk__ic,.sw,.sw i{transition:none}
 }

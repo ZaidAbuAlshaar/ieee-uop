@@ -137,10 +137,11 @@
 
   /* ---------- video: plays muted while visible, pause/play + sound buttons ---------- */
   var v = document.getElementById('promo'), b = document.getElementById('sndBtn'), pp = document.getElementById('ppBtn');
+  var outro = document.getElementById('outro');
   if (v) {
     // The video always starts by itself, muted (Zaid's call, 4/12). If the browser refuses
     // (iPhone Low Power Mode, data saver), it starts at the visitor's first touch, click or key anywhere.
-    var userPaused = false, blocked = false;
+    var userPaused = false, blocked = false, done = false, left = false, inView = true, primed = false;
     v.muted = true; v.defaultMuted = true; v.playsInline = true;
     function tryPlay() {
       var pr = v.play();
@@ -151,7 +152,10 @@
       addEventListener(e, kick, { passive: true });
     });
     v.addEventListener('loadeddata', function () { if (!userPaused && !done && v.paused) tryPlay(); });
-    document.addEventListener('visibilitychange', function () { if (!document.hidden && !userPaused && !done && inView) tryPlay(); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stopOutro();
+      else if (!userPaused && !done && inView) tryPlay();
+    });
     function syncPP() {
       var ar = root.lang === 'ar', paused = v.paused;
       pp.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
@@ -161,28 +165,80 @@
     v.addEventListener('play', syncPP);
     v.addEventListener('pause', syncPP);
     syncPP();
-    // the video plays once; at the end an invitation shows over the last frame.
-    // Scrolling the video out of view and back starts it again from the top.
-    var ov = document.getElementById('endov'), done = false, left = false, inView = true;
+
+    /* ambient light: the film's colours, averaged on a 12x15 canvas and blurred, light the page around it */
+    var glow = document.getElementById('glow'), gx = glow && glow.getContext && glow.getContext('2d');
+    var petraUrl = new URL('assets/img/petra-hero-' + (matchMedia('(min-width:900px)').matches ? '1600' : '900') + '.jpg', location.href).href;
+    var petraImg = new Image(), glowSrc = v, glowOn = false, lastT = 0;
+    if (gx) { gx.fillStyle = '#001A39'; gx.fillRect(0, 0, 12, 15); }
+    function glowDraw(a) {
+      var src = glowSrc, ok = src === v ? v.readyState >= 2 : (src.complete && src.naturalWidth > 0);
+      if (!ok) return;
+      gx.globalAlpha = a;
+      try { gx.drawImage(src, 0, 0, 12, 15); } catch (e) { glowOn = false; }
+    }
+    function glowTick(t) {
+      if (!glowOn) return;
+      requestAnimationFrame(glowTick);
+      if (t - lastT < 90) return;
+      lastT = t; glowDraw(0.2);
+    }
+    function glowRun(on) {
+      if (!gx) return;
+      if (reduce) { glowDraw(1); return; }
+      if (on && !glowOn) { glowOn = true; requestAnimationFrame(glowTick); }
+      else if (!on) glowOn = false;
+    }
+    v.addEventListener('loadeddata', function () { if (reduce) glowDraw(1); });
+
+    /* end of the film: Treasury + music (only for visitors who turned the sound on) + the badge */
+    var ov = document.getElementById('endov'), ovPetra = ov.querySelector('.endov__petra');
+    function preparePetra() {
+      if (petraImg.src) return;
+      petraImg.src = petraUrl;
+      if (petraImg.decode) petraImg.decode().catch(function () {}); // decode early, so the reveal never stutters
+      ovPetra.style.setProperty('--petra-img', 'url("' + petraUrl + '")');
+    }
+    v.addEventListener('timeupdate', function () { if (v.duration && v.currentTime > v.duration - 8) preparePetra(); });
+    function primeOutro() { // iPhones only let audio play later if it was started inside a tap once
+      if (!outro || primed) return;
+      primed = true; outro.preload = 'auto'; outro.muted = true;
+      var pr = outro.play();
+      if (pr && pr.then) pr.then(function () { if (!done) { outro.pause(); outro.currentTime = 0; } outro.muted = v.muted; },
+                                 function () { outro.muted = false; primed = false; });
+    }
+    function playOutro() {
+      if (!outro || v.muted || !inView) return;
+      primed = true; outro.muted = false;
+      try { outro.currentTime = 0; } catch (e) {}
+      var pr = outro.play(); if (pr && pr.catch) pr.catch(function () {});
+    }
+    function stopOutro() { if (outro && !outro.paused) outro.pause(); }
     function showEnd(on) {
       done = on;
+      if (on) preparePetra();
       ov.classList.toggle('is-on', on);
       ov.setAttribute('aria-hidden', on ? 'false' : 'true');
       ov.querySelectorAll('a,button').forEach(function (el) { el.tabIndex = on ? 0 : -1; });
       pp.hidden = on;
+      glowSrc = on ? petraImg : v;
+      if (reduce) glowDraw(1);
+      if (on) playOutro(); else stopOutro();
     }
+    // the video plays once; scrolling it out of view and back starts it again from the top
     function restart() { showEnd(false); left = false; v.currentTime = 0; userPaused = false; tryPlay(); }
     v.addEventListener('ended', function () { left = false; showEnd(true); });
     document.getElementById('againBtn').addEventListener('click', restart);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
         inView = es[0].isIntersecting;
-        if (es[0].isIntersecting) {
+        glowRun(inView);
+        if (inView) {
           if (done && left) restart();
           else if (!userPaused && !done) tryPlay();
-        } else { left = true; v.pause(); }
+        } else { left = true; v.pause(); stopOutro(); }
       }, { threshold: 0.25 }).observe(v);
-    } else if (!userPaused) tryPlay();
+    } else { glowRun(true); if (!userPaused) tryPlay(); }
     function toggle() {
       if (done) { restart(); return; }
       if (v.paused) { userPaused = false; tryPlay(); } else { userPaused = true; v.pause(); }
@@ -192,7 +248,10 @@
     b.addEventListener('click', function () {
       var on = v.muted;
       v.muted = !on;
-      if (on) { userPaused = false; tryPlay(); }
+      if (on) {
+        if (done) playOutro();
+        else { primeOutro(); userPaused = false; tryPlay(); }
+      } else if (outro) { outro.muted = true; stopOutro(); }
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.querySelector('use').setAttribute('href', on ? '#i-sound' : '#i-mute');
       b.querySelector('[data-l="ar"]').textContent = on ? 'اكتم الصوت' : 'شغّل الصوت';
@@ -200,9 +259,39 @@
     });
   }
 
+  /* ---------- why join: the four perks switch on one by one when the panel comes into view ---------- */
+  var unlock = document.getElementById('unlock');
+  if (unlock) {
+    var perks = unlock.querySelectorAll('.perk'), ucount = document.getElementById('ucount');
+    var countOn = function () {
+      var n = 0;
+      perks.forEach(function (p) { if (p.getAttribute('aria-checked') === 'true') n++; });
+      ucount.textContent = n;
+      unlock.classList.toggle('is-full', n === perks.length);
+    };
+    perks.forEach(function (p) {
+      p.addEventListener('click', function () {
+        p.setAttribute('aria-checked', p.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+        countOn();
+      });
+    });
+    var allOn = function (stagger) {
+      perks.forEach(function (p, i) {
+        setTimeout(function () { p.setAttribute('aria-checked', 'true'); countOn(); }, stagger ? 450 + i * 420 : 0);
+      });
+    };
+    if (reduce || !('IntersectionObserver' in window)) allOn(false);
+    else {
+      var uo = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { allOn(true); uo.disconnect(); }
+      }, { threshold: 0.6 });
+      uo.observe(unlock.querySelector('.unlock__list'));
+    }
+  }
+
   /* ---------- bar + dock ---------- */
   var bar = document.querySelector('.bar'), dock = document.getElementById('dock');
-  var heroCta = document.querySelector('.lan--hero .badge');
+  var heroCta = document.getElementById('heroJoin');
   var joinSec = document.getElementById('join');
   function onScroll() {
     bar.classList.toggle('is-scrolled', scrollY > 8);
