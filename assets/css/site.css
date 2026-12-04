@@ -131,6 +131,29 @@ html[dir="rtl"] .num{text-align:right}
 html[lang="ar"] .perks h3{font-weight:600}
 .perks p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
 
+/* ---------- hero over the Treasury (real photo, CC BY 4.0, credited on the photo) ---------- */
+.bar{background:rgba(0,30,62,.92)}
+.bar.is-scrolled{border-bottom-color:rgba(255,255,255,.08)}
+.lang{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26);color:#fff}
+.hero{position:relative;isolation:isolate;color:#fff;padding-bottom:50px}
+.hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);
+  background:linear-gradient(180deg,rgba(0,26,56,.42),rgba(0,26,56,.70) 55%,rgba(0,26,56,.95)),url(../img/petra-hero-900.jpg) center 30%/cover #001A38}
+.hero::after{content:"Photo: Vyacheslav Argenberg · CC BY 4.0";position:absolute;bottom:12px;inset-inline-start:var(--pad);
+  font:500 10.5px/1 "Montserrat",sans-serif;color:rgba(255,255,255,.5);direction:ltr}
+.hero .hero__title{color:#fff}
+.hero .hl{color:#5FD3F3}
+.hero .lede{color:rgba(255,255,255,.8)}
+.hero .btn--main{--bg:#fff;--fg:var(--navy)}
+.hero .btn--main:hover{--bg:#E6F0F7}
+.hero .btn--ghost{--bg:rgba(255,255,255,.1);--fg:#fff;border-color:rgba(255,255,255,.26)}
+.hero .btn--ghost:hover{--bg:rgba(255,255,255,.18)}
+.hero__media{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 50px -20px rgba(0,0,0,.6)}
+@media (min-width:900px){
+  .hero{padding-top:40px;padding-bottom:64px}
+  .hero::before{background-image:linear-gradient(var(--hero-dir,90deg),rgba(0,26,56,.92),rgba(0,26,56,.74) 50%,rgba(0,26,56,.52)),url(../img/petra-hero-1600.jpg);background-position:center 32%}
+  html[dir="rtl"] .hero::before{--hero-dir:270deg}
+}
+
 /* what we do: big line + photo reel (swipe on phones, grid on wider screens) */
 .do-lede{margin:2px 0 22px;font:700 clamp(25px,7.2vw,46px)/1.32 var(--head);letter-spacing:-.015em;color:var(--ink);max-width:21ch}
 html[lang="ar"] .do-lede{line-height:1.55;letter-spacing:0;max-width:19ch}
