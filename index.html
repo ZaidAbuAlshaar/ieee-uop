@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="IEEE University of Petra Student Branch">
-<meta property="og:description" content="فرع IEEE الطلابي في جامعة البترا — سجّل عضويتك كطالب وتواصل معنا.">
+<meta property="og:description" content="فرع IEEE الطلابي في جامعة البترا — سجّل عضويتك الطلابية وتواصل معنا.">
 <meta property="og:image" content="https://zaidabualshaar.github.io/ieee-uop/assets/img/og-card.jpg">
 <meta property="og:url" content="https://zaidabualshaar.github.io/ieee-uop/">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,7 +18,7 @@
 <link rel="preload" href="assets/fonts/readex-pro-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
-<script>document.documentElement.classList.add('js');(function(){try{var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}})();</script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__siteOk)document.documentElement.classList.remove('js');},2500);(function(){try{var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}})();</script>
 <script src="site.config.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 </head>
@@ -32,6 +32,8 @@
   <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
   <symbol id="i-sound" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9.2h3.6L12.4 5v14l-4.8-4.2H4z"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M15.6 9a4.2 4.2 0 0 1 0 6M18.2 6.4a8 8 0 0 1 0 11.2"/></symbol>
   <symbol id="i-mute" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9.2h3.6L12.4 5v14l-4.8-4.2H4z"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="m16 9.5 5 5m0-5-5 5"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.9l10.2-6.5a1 1 0 0 0 0-1.7L9.5 4.6A1 1 0 0 0 8 5.5Z"/></symbol>
   <symbol id="i-replay" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></symbol>
 </svg>
 
@@ -39,8 +41,8 @@
   <a class="bar__brand" href="#top" aria-label="IEEE UoP Student Branch">
     <img src="assets/img/logo-uop-sb.png" alt="IEEE University of Petra Student Branch" width="779" height="250">
   </a>
-  <button class="lang" type="button" id="langBtn" aria-label="Switch language">
-    <span lang="ar">English</span><span lang="en">عربي</span>
+  <button class="lang" type="button" id="langBtn">
+    <span data-l="ar" lang="en">English</span><span data-l="en" lang="ar">عربي</span>
   </button>
 </header>
 
@@ -49,37 +51,37 @@
   <!-- HERO -->
   <section class="hero" aria-labelledby="h-title">
     <div class="hero__media" data-anim="media">
-      <video id="promo" class="hero__video" playsinline muted loop autoplay preload="metadata"
+      <video id="promo" class="hero__video" playsinline muted loop preload="metadata"
              poster="assets/video/poster.jpg" aria-label="فيديو تعريفي عن IEEE">
         <source src="assets/video/ieee-uop.mp4" type="video/mp4">
       </video>
+      <button class="pp" type="button" id="ppBtn" aria-label="إيقاف الفيديو مؤقتًا"><svg aria-hidden="true" focusable="false" class="ico"><use href="#i-pause"/></svg></button>
       <button class="snd" type="button" id="sndBtn" aria-pressed="false">
-        <svg class="ico"><use href="#i-mute"/></svg>
-        <span lang="ar">شغّل الصوت</span><span lang="en">Sound on</span>
+        <svg aria-hidden="true" focusable="false" class="ico"><use href="#i-mute"/></svg>
+        <span data-l="ar" lang="ar">شغّل الصوت</span><span data-l="en" lang="en">Sound on</span>
       </button>
     </div>
 
     <div class="hero__copy">
-      <p class="eyebrow" data-anim="up"><span class="dot"></span>IEEE · University of Petra</p>
       <h1 id="h-title" class="hero__title" data-anim="words">
-        <span lang="ar">فرع <b class="hl">IEEE</b> الطلابي في جامعة البترا</span>
-        <span lang="en">IEEE University of Petra <b class="hl">Student Branch</b></span>
+        <span data-l="ar" lang="ar">فرع <b class="hl">IEEE</b> الطلابي في جامعة البترا</span>
+        <span data-l="en" lang="en">IEEE University of Petra <b class="hl">Student Branch</b></span>
       </h1>
       <p class="lede" data-anim="up">
-        <span lang="ar">مجتمع طلابي بجامعة البترا، وجزء من أكبر منظمة تقنية مهنية بالعالم. ورش، هاكاثونات، مسابقات، وناس بتحب تبني.</span>
-        <span lang="en">A student community at the University of Petra, and part of the world’s largest technical professional organization. Workshops, hackathons, competitions, and people who like to build.</span>
+        <span data-l="ar" lang="ar">مجتمع طلابي بجامعة البترا، وجزء من أكبر منظمة تقنية مهنية بالعالم. ورش، هاكاثونات، مسابقات، وناس بتحب تبني.</span>
+        <span data-l="en" lang="en">A student community at the University of Petra, and part of the world’s largest technical professional organization. Workshops, hackathons, competitions, and people who like to build.</span>
       </p>
       <div class="cta" data-anim="up">
         <a class="btn btn--main" data-link="join" href="https://www.ieee.org/membership-application/public/join.html" target="_blank" rel="noopener">
-          <span lang="ar">سجّل عضويتك كطالب</span><span lang="en">Join IEEE as a student</span>
-          <svg class="ico ico--dir"><use href="#i-arrow"/></svg>
+          <span data-l="ar" lang="ar">سجّل عضويتك الطلابية</span><span data-l="en" lang="en">Join IEEE as a student</span>
+          <svg aria-hidden="true" focusable="false" class="ico ico--dir"><use href="#i-arrow"/></svg>
         </a>
         <a class="btn btn--ghost" data-link="instagram" href="#" target="_blank" rel="noopener" hidden>
-          <svg class="ico"><use href="#i-ig"/></svg><span>Instagram</span>
+          <svg aria-hidden="true" focusable="false" class="ico"><use href="#i-ig"/></svg><span>Instagram</span>
         </a>
         <a class="btn btn--ghost" href="#contact">
-          <svg class="ico"><use href="#i-wa"/></svg>
-          <span lang="ar">تواصل معنا</span><span lang="en">Contact us</span>
+          <svg aria-hidden="true" focusable="false" class="ico"><use href="#i-wa"/></svg>
+          <span data-l="ar" lang="ar">تواصل معنا</span><span data-l="en" lang="en">Contact us</span>
         </a>
       </div>
     </div>
@@ -88,55 +90,54 @@
   <!-- WHAT IS IEEE -->
   <section class="sec" id="about" aria-labelledby="h-about">
     <div class="sec__head" data-anim="rule">
-      <span class="sec__idx">01</span>
-      <h2 id="h-about"><span lang="ar">شو يعني IEEE؟</span><span lang="en">What is IEEE?</span></h2>
+      <h2 id="h-about"><span data-l="ar" lang="ar">شو يعني IEEE؟</span><span data-l="en" lang="en">What is IEEE?</span></h2>
     </div>
     <p class="body" data-anim="up">
-      <span lang="ar"><b>IEEE</b> (بتنلفظ «آي تريبل إي») هي أكبر منظمة تقنية مهنية بالعالم، هدفها تطوير التكنولوجيا لخدمة الإنسانية. منها بتطلع أبحاث ومؤتمرات ومعايير بتستعملها كل يوم بدون ما تحس، مثل معيار <b class="hl">IEEE 802.11</b> اللي وراه الواي فاي (<bdi>Wi‑Fi</bdi>).</span>
-      <span lang="en"><b>IEEE</b> (say “Eye‑triple‑E”) is the world’s largest technical professional organization, dedicated to advancing technology for the benefit of humanity. Its research, conferences and standards are part of your day without you noticing, like <b class="hl">IEEE 802.11</b>, the standard behind Wi‑Fi.</span>
+      <span data-l="ar" lang="ar"><b>IEEE</b> (بتنلفظ «آي تريبل إي») هي أكبر منظمة تقنية مهنية بالعالم، هدفها تطوير التكنولوجيا لخدمة الإنسانية. منها بتطلع أبحاث ومؤتمرات ومعايير بتستعملها كل يوم بدون ما تحس، مثل معيار <b class="hl">IEEE 802.11</b> اللي وراه الواي فاي (<bdi>Wi‑Fi</bdi>).</span>
+      <span data-l="en" lang="en"><b>IEEE</b> (say “Eye‑triple‑E”) is the world’s largest technical professional organization, dedicated to advancing technology for the benefit of humanity. Its research, conferences and standards are part of your day without you noticing, like <b class="hl">IEEE 802.11</b>, the standard behind Wi‑Fi.</span>
     </p>
 
     <dl class="stats">
-      <div class="stat" data-anim="up"><dt><span class="num" data-to="533000" data-plus>533,000+</span></dt><dd><span lang="ar">عضو</span><span lang="en">members</span></dd></div>
-      <div class="stat" data-anim="up"><dt><span class="num" data-to="190" data-plus>190+</span></dt><dd><span lang="ar">دولة</span><span lang="en">countries</span></dd></div>
-      <div class="stat stat--us" data-anim="up"><dt><span class="num" data-to="3759">3,759</span></dt><dd><span lang="ar">فرع طلابي، <b>واحد منهم إحنا</b></span><span lang="en">student branches, <b>we’re one of them</b></span></dd></div>
-      <div class="stat" data-anim="up"><dt><span class="num" data-to="39">39</span></dt><dd><span lang="ar">جمعية تقنية</span><span lang="en">technical societies</span></dd></div>
-      <div class="stat" data-anim="up"><dt><span class="num" data-to="7" data-suffix="M+">7M+</span></dt><dd><span lang="ar">وثيقة بمكتبة IEEE Xplore</span><span lang="en">documents in IEEE Xplore</span></dd></div>
-      <div class="stat" data-anim="up"><dt><span class="num" data-to="2000" data-plus>2,000+</span></dt><dd><span lang="ar">مؤتمر وفعالية بالسنة</span><span lang="en">conferences &amp; events a year</span></dd></div>
+      <div class="stat" data-anim="up"><dt><span class="num" data-to="533000" data-plus>533,000+</span></dt><dd><span data-l="ar" lang="ar">عضو</span><span data-l="en" lang="en">members</span></dd></div>
+      <div class="stat" data-anim="up"><dt><span class="num" data-to="190" data-plus>190+</span></dt><dd><span data-l="ar" lang="ar">دولة</span><span data-l="en" lang="en">countries</span></dd></div>
+      <div class="stat stat--us" data-anim="up"><dt><span class="num" data-to="3759">3,759</span></dt><dd><span data-l="ar" lang="ar">فرع طلابي، <b>واحد منهم إحنا</b></span><span data-l="en" lang="en">student branches, <b>we’re one of them</b></span></dd></div>
+      <div class="stat" data-anim="up"><dt><span class="num" data-to="39">39</span></dt><dd><span data-l="ar" lang="ar">جمعية تقنية</span><span data-l="en" lang="en">technical societies</span></dd></div>
+      <div class="stat" data-anim="up"><dt><span class="num" data-to="7" data-suffix="M+">7M+</span></dt><dd><span data-l="ar" lang="ar">وثيقة بمكتبة IEEE Xplore</span><span data-l="en" lang="en">documents in IEEE Xplore</span></dd></div>
+      <div class="stat" data-anim="up"><dt><span class="num" data-to="2000" data-plus>2,000+</span></dt><dd><span data-l="ar" lang="ar">مؤتمر وفعالية بالسنة</span><span data-l="en" lang="en">conferences &amp; events a year</span></dd></div>
     </dl>
     <p class="src" data-anim="up">
-      <span lang="ar">المصدر:</span><span lang="en">Source:</span>
-      <a href="https://www.ieee.org/about/at-a-glance" target="_blank" rel="noopener">IEEE at a Glance, ieee.org</a>
-      <span lang="ar">· تمت المراجعة 4/12/2026</span><span lang="en">· checked 4/12/2026</span>
+      <span data-l="ar" lang="ar">المصدر:</span><span data-l="en" lang="en">Source:</span>
+      <a href="https://www.ieee.org/about/at-a-glance" target="_blank" rel="noopener">IEEE at a Glance, ieee.org</a> ·
+      <a href="https://standards.ieee.org/ieee/802.11/10548/" target="_blank" rel="noopener">IEEE 802.11 (Wireless LAN)</a>
+      <span data-l="ar" lang="ar">· تمت المراجعة 4/12/2026</span><span data-l="en" lang="en">· checked 4/12/2026</span>
     </p>
   </section>
 
   <!-- WHY JOIN -->
   <section class="sec" id="why" aria-labelledby="h-why">
     <div class="sec__head" data-anim="rule">
-      <span class="sec__idx">02</span>
-      <h2 id="h-why"><span lang="ar">ليش تصير عضو طالب؟</span><span lang="en">Why join as a student?</span></h2>
+      <h2 id="h-why"><span data-l="ar" lang="ar">ليش العضوية الطلابية؟</span><span data-l="en" lang="en">Why student membership?</span></h2>
     </div>
     <ol class="perks">
       <li data-anim="up">
-        <h3><span lang="ar">شبكة علاقات</span><span lang="en">A real network</span></h3>
-        <p><span lang="ar">طلاب وخبراء ومرشدين من كل العالم، ونشاطات ولقاءات محلية.</span><span lang="en">Students, experts and mentors worldwide, plus local activities and meet‑ups.</span></p>
+        <h3><span data-l="ar" lang="ar">شبكة علاقات</span><span data-l="en" lang="en">Network</span></h3>
+        <p><span data-l="ar" lang="ar">طلاب وخبراء ومرشدين من كل العالم، ونشاطات ولقاءات محلية.</span><span data-l="en" lang="en">Students, experts and mentors worldwide, plus local activities and meet‑ups.</span></p>
       </li>
       <li data-anim="up">
-        <h3><span lang="ar">مهارات بتنحسب</span><span lang="en">Skills that count</span></h3>
-        <p><span lang="ar">كورسات وسيمينارات وشهادات، وآخر أخبار وأبحاث المجال.</span><span lang="en">Courses, seminars and certifications, and the latest research in your field.</span></p>
+        <h3><span data-l="ar" lang="ar">مهارات بتنحسب</span><span data-l="en" lang="en">Skills that count</span></h3>
+        <p><span data-l="ar" lang="ar">كورسات وسيمينارات وشهادات، وآخر التوجهات والدراسات بمجالك.</span><span data-l="en" lang="en">Courses, seminars and certifications, and the latest trends and studies in your field.</span></p>
       </li>
       <li data-anim="up">
-        <h3><span lang="ar">جوائز ومنح</span><span lang="en">Awards &amp; grants</span></h3>
-        <p><span lang="ar">جوائز طلابية، منح ودعم، وندوات وفعاليات مجانية.</span><span lang="en">Student awards, scholarships and grants, and free webinars and events.</span></p>
+        <h3><span data-l="ar" lang="ar">جوائز ومنح</span><span data-l="en" lang="en">Awards &amp; grants</span></h3>
+        <p><span data-l="ar" lang="ar">جوائز طلابية، منح ودعم، وندوات وفعاليات مجانية.</span><span data-l="en" lang="en">Student awards, scholarships and grants, and free webinars and events.</span></p>
       </li>
       <li data-anim="up">
-        <h3><span lang="ar">أسعار طلاب</span><span lang="en">Student rates</span></h3>
-        <p><span lang="ar">خصومات على المؤتمرات والبرامج والمنتجات.</span><span lang="en">Discounts on conferences, programs and products.</span></p>
+        <h3><span data-l="ar" lang="ar">أسعار طلاب</span><span data-l="en" lang="en">Student rates</span></h3>
+        <p><span data-l="ar" lang="ar">خصومات على منتجات وخدمات، وأسعار خاصة للطلاب بالفعاليات والمؤتمرات.</span><span data-l="en" lang="en">Discounts on products and services, and student rates for events and conferences.</span></p>
       </li>
     </ol>
     <p class="src" data-anim="up">
-      <span lang="ar">حسب صفحة العضوية الرسمية:</span><span lang="en">From the official membership page:</span>
+      <span data-l="ar" lang="ar">حسب صفحة العضوية الرسمية:</span><span data-l="en" lang="en">From the official membership page:</span>
       <a data-link="joinInfo" href="https://www.ieee.org/membership/join#id-7311-Students-" target="_blank" rel="noopener">ieee.org/membership/join</a>
     </p>
   </section>
@@ -144,21 +145,20 @@
   <!-- WHAT WE DO -->
   <section class="sec" id="do" aria-labelledby="h-do">
     <div class="sec__head" data-anim="rule">
-      <span class="sec__idx">03</span>
-      <h2 id="h-do"><span lang="ar">شو بنعمل بالفرع؟</span><span lang="en">What we do</span></h2>
+      <h2 id="h-do"><span data-l="ar" lang="ar">شو بنعمل بالفرع؟</span><span data-l="en" lang="en">What we do</span></h2>
     </div>
     <div class="moments">
       <figure class="moment" data-anim="up">
-        <img src="assets/img/workshop.jpg" alt="ملصق ورشة هندسة الأوامر (Prompt Engineering)" loading="lazy" width="900" height="900">
-        <figcaption><b><span lang="ar">ورش تقنية</span><span lang="en">Tech workshops</span></b><span lang="ar">مثل ورشة هندسة الأوامر (<bdi>Prompt Engineering</bdi>).</span><span lang="en">Like our Prompt Engineering session.</span></figcaption>
+        <img src="assets/img/workshop.jpg" alt="ملصق ورشة هندسة الأوامر (Prompt Engineering)" loading="lazy" width="720" height="900">
+        <figcaption><b><span data-l="ar" lang="ar">ورش تقنية</span><span data-l="en" lang="en">Tech workshops</span></b><span data-l="ar" lang="ar">مثل ورشة هندسة الأوامر (<bdi>Prompt Engineering</bdi>).</span><span data-l="en" lang="en">Like the Prompt Engineering session.</span></figcaption>
       </figure>
       <figure class="moment" data-anim="up">
         <img src="assets/img/trophy.jpg" alt="كأس IEEE Sustainable Tech Hackathon 2025" loading="lazy" width="723" height="900">
-        <figcaption><b><span lang="ar">هاكاثونات</span><span lang="en">Hackathons</span></b><span lang="ar">كأس <bdi>IEEE Sustainable Tech Hackathon 2025</bdi>.</span><span lang="en">The IEEE Sustainable Tech Hackathon 2025 cup.</span></figcaption>
+        <figcaption><b><span data-l="ar" lang="ar">هاكاثونات</span><span data-l="en" lang="en">Hackathons</span></b><span data-l="ar" lang="ar">كأس <bdi>IEEE Sustainable Tech Hackathon 2025</bdi>.</span><span data-l="en" lang="en">The IEEE Sustainable Tech Hackathon 2025 cup.</span></figcaption>
       </figure>
       <figure class="moment" data-anim="up">
-        <img src="assets/img/stage.jpg" alt="صورة جماعية على منصّة نهائيات هاكاثون IEEE" loading="lazy" width="675" height="900">
-        <figcaption><b><span lang="ar">مسابقات ومنصّات</span><span lang="en">Competitions &amp; stages</span></b><span lang="ar">من نهائيات هاكاثون IEEE سنة 2025.</span><span lang="en">From an IEEE hackathon final round, 2025.</span></figcaption>
+        <img src="assets/img/stage.jpg" alt="صورة جماعية على منصّة نهائيات IEEE AgriTech Hackathon 2025" loading="lazy" width="675" height="900">
+        <figcaption><b><span data-l="ar" lang="ar">مسابقات</span><span data-l="en" lang="en">Competitions</span></b><span data-l="ar" lang="ar">من نهائيات <bdi>IEEE AgriTech Hackathon 2025</bdi>.</span><span data-l="en" lang="en">The IEEE AgriTech Hackathon 2025 final round.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -166,32 +166,31 @@
   <!-- HOW TO JOIN -->
   <section class="sec sec--join" id="join" aria-labelledby="h-join">
     <div class="sec__head" data-anim="rule">
-      <span class="sec__idx">04</span>
-      <h2 id="h-join"><span lang="ar">كيف تسجّل؟</span><span lang="en">How to join</span></h2>
+      <h2 id="h-join"><span data-l="ar" lang="ar">كيف تسجّل؟</span><span data-l="en" lang="en">How to join</span></h2>
     </div>
     <ol class="steps">
-      <li data-anim="up"><span class="steps__n">1</span><p><span lang="ar">افتح صفحة العضوية الرسمية على ieee.org واختار <b>Join as a Student</b>.</span><span lang="en">Open the official membership page on ieee.org and choose <b>Join as a Student</b>.</span></p></li>
-      <li data-anim="up"><span class="steps__n">2</span><p><span lang="ar">اعمل IEEE Account، وبمعلومات الدراسة اختار <b>University of Petra</b>.</span><span lang="en">Create an IEEE Account and pick <b>University of Petra</b> in your education details.</span></p></li>
-      <li data-anim="up"><span class="steps__n">3</span><p><span lang="ar">ادفع رسوم الطالب السنوية (الصفحة بتعرضها حسب دولتك)، وبعدها احكي معنا لنضيفك على مجموعة الفرع.</span><span lang="en">Pay the yearly student dues (the page shows them for your country), then message us to join the branch group.</span></p></li>
+      <li data-anim="up"><span class="steps__n">1</span><p><span data-l="ar" lang="ar">افتح صفحة العضوية الرسمية على ieee.org واختار <b>Join as a Student</b>.</span><span data-l="en" lang="en">Open the official membership page on ieee.org and choose <b>Join as a Student</b>.</span></p></li>
+      <li data-anim="up"><span class="steps__n">2</span><p><span data-l="ar" lang="ar">اعمل IEEE Account، وبمعلومات الدراسة اختار <b>University of Petra</b>.</span><span data-l="en" lang="en">Create an IEEE Account and pick <b>University of Petra</b> in your education details.</span></p></li>
+      <li data-anim="up"><span class="steps__n">3</span><p><span data-l="ar" lang="ar">ادفع رسوم الطالب السنوية (الصفحة بتعرضها حسب دولتك)، وبعدها احكي معنا لنضيفك على مجموعة الفرع.</span><span data-l="en" lang="en">Pay the yearly student dues (the page shows them for your country), then message us to join the branch group.</span></p></li>
     </ol>
     <a class="btn btn--main btn--wide" data-anim="up" data-link="join" href="https://www.ieee.org/membership-application/public/join.html" target="_blank" rel="noopener">
-      <span lang="ar">ابدأ التسجيل على ieee.org</span><span lang="en">Start on ieee.org</span>
-      <svg class="ico"><use href="#i-ext"/></svg>
+      <span data-l="ar" lang="ar">ابدأ التسجيل على ieee.org</span><span data-l="en" lang="en">Start on ieee.org</span>
+      <svg aria-hidden="true" focusable="false" class="ico"><use href="#i-ext"/></svg>
     </a>
   </section>
 
   <!-- CONTACT -->
   <section class="sec" id="contact" aria-labelledby="h-contact">
     <div class="sec__head" data-anim="rule">
-      <span class="sec__idx">05</span>
-      <h2 id="h-contact"><span lang="ar">تواصل معنا</span><span lang="en">Talk to us</span></h2>
+      <h2 id="h-contact"><span data-l="ar" lang="ar">تواصل معنا</span><span data-l="en" lang="en">Talk to us</span></h2>
     </div>
-    <p class="body" data-anim="up"><span lang="ar">عندك سؤال عن العضوية أو الفعاليات؟ احكي معنا مباشرة.</span><span lang="en">Questions about membership or events? Reach us directly.</span></p>
+    <p class="body" data-anim="up"><span data-l="ar" lang="ar">عندك سؤال عن العضوية أو الفعاليات؟ احكي معنا مباشرة.</span><span data-l="en" lang="en">Questions about membership or events? Reach us directly.</span></p>
     <ul class="people" id="people"></ul>
+    <p class="fallback" id="fallback">WhatsApp: <a href="https://wa.me/962799569573" dir="ltr">+962 79 956 9573</a></p>
     <a class="ig-card" data-anim="up" data-link="instagram" href="#" target="_blank" rel="noopener" hidden>
-      <svg class="ico"><use href="#i-ig"/></svg>
-      <span><b lang="ar">تابعنا على Instagram</b><b lang="en">Follow us on Instagram</b><small data-ig-handle></small></span>
-      <svg class="ico ico--dir"><use href="#i-arrow"/></svg>
+      <svg aria-hidden="true" focusable="false" class="ico"><use href="#i-ig"/></svg>
+      <span><b data-l="ar" lang="ar">تابعنا على Instagram</b><b data-l="en" lang="en">Follow us on Instagram</b><small data-ig-handle></small></span>
+      <svg aria-hidden="true" focusable="false" class="ico ico--dir"><use href="#i-arrow"/></svg>
     </a>
   </section>
 
@@ -203,17 +202,17 @@
   <p class="foot__links">
     <a href="https://www.ieee.org/" target="_blank" rel="noopener">ieee.org</a>
     <a data-link="instagram" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
-    <a href="#top"><span lang="ar">للأعلى</span><span lang="en">Back to top</span></a>
+    <a href="#top"><span data-l="ar" lang="ar">للأعلى</span><span data-l="en" lang="en">Back to top</span></a>
   </p>
 </footer>
 
 <div class="dock" id="dock" aria-hidden="true">
   <a class="btn btn--main" data-link="join" href="https://www.ieee.org/membership-application/public/join.html" target="_blank" rel="noopener" tabindex="-1">
-    <span lang="ar">سجّل عضويتك</span><span lang="en">Join IEEE</span>
-    <svg class="ico ico--dir"><use href="#i-arrow"/></svg>
+    <span data-l="ar" lang="ar">سجّل عضويتك</span><span data-l="en" lang="en">Join IEEE</span>
+    <svg aria-hidden="true" focusable="false" class="ico ico--dir"><use href="#i-arrow"/></svg>
   </a>
   <a class="dock__wa" href="#contact" tabindex="-1" aria-label="WhatsApp">
-    <svg class="ico"><use href="#i-wa"/></svg>
+    <svg aria-hidden="true" focusable="false" class="ico"><use href="#i-wa"/></svg>
   </a>
 </div>
 

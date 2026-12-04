@@ -1,6 +1,11 @@
 (function () {
   'use strict';
-  var S = window.SITE || {};
+  window.__siteOk = 1;
+  // defaults keep the page useful even if site.config.js fails to load
+  var S = window.SITE || {
+    instagram: 'https://www.instagram.com/ieee.uop/',
+    contacts: [{ nameAr: 'زيد أبو الشعر', nameEn: 'Zaid Abu Alshaar', roleAr: 'نائب رئيس الفرع', roleEn: 'Vice Chair', phone: '+962799569573' }]
+  };
   var root = document.documentElement;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -11,6 +16,7 @@
     try { localStorage.setItem('lang', l); } catch (e) {}
     var v = document.getElementById('promo');
     if (v) v.setAttribute('aria-label', l === 'ar' ? 'فيديو تعريفي عن IEEE' : 'IEEE intro video');
+    if (window.__syncPP) window.__syncPP();
   }
   document.getElementById('langBtn').addEventListener('click', function () {
     setLang(root.lang === 'ar' ? 'en' : 'ar');
@@ -48,13 +54,13 @@
     li.setAttribute('data-anim', 'up');
     li.style.setProperty('--d', (i * 0.08) + 's');
     li.innerHTML =
-      '<div class="person__av" aria-hidden="true"><span lang="ar">' + esc(initAr) + '</span><span lang="en">' + esc(initEn) + '</span></div>' +
-      '<div><p class="person__name"><span lang="ar">' + esc(c.nameAr) + '</span><span lang="en">' + esc(c.nameEn) + '</span></p>' +
-      (c.roleAr || c.roleEn ? '<p class="person__role"><span lang="ar">' + esc(c.roleAr || c.roleEn) + '</span><span lang="en">' + esc(c.roleEn || c.roleAr) + '</span></p>' : '') +
+      '<div class="person__av" aria-hidden="true"><span data-l="ar" lang="ar">' + esc(initAr) + '</span><span data-l="en" lang="en">' + esc(initEn) + '</span></div>' +
+      '<div><p class="person__name"><span data-l="ar" lang="ar">' + esc(c.nameAr) + '</span><span data-l="en" lang="en">' + esc(c.nameEn) + '</span></p>' +
+      (c.roleAr || c.roleEn ? '<p class="person__role"><span data-l="ar" lang="ar">' + esc(c.roleAr || c.roleEn) + '</span><span data-l="en" lang="en">' + esc(c.roleEn || c.roleAr) + '</span></p>' : '') +
       '<p class="person__num">' + esc(pretty(c.phone)) + '</p></div>' +
       '<div class="person__acts">' +
-        '<a class="btn btn--wa" href="https://wa.me/' + digits + '" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span>WhatsApp</span></a>' +
-        '<a class="btn" href="tel:+' + digits + '"><svg class="ico"><use href="#i-phone"/></svg><span lang="ar">اتصال</span><span lang="en">Call</span></a>' +
+        '<a class="btn btn--wa" href="https://wa.me/' + digits + '" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico"><use href="#i-wa"/></svg><span>WhatsApp</span></a>' +
+        '<a class="btn" href="tel:+' + digits + '"><svg aria-hidden="true" class="ico"><use href="#i-phone"/></svg><span data-l="ar" lang="ar">اتصال</span><span data-l="en" lang="en">Call</span></a>' +
       '</div>';
     ul.appendChild(li);
   });
@@ -114,53 +120,39 @@
     all.forEach(function (el) { if (!hero.contains(el)) io.observe(el); });
   }
 
-  /* ---------- counters ---------- */
-  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
-  function count(el) {
-    var to = +el.getAttribute('data-to'), suf = el.getAttribute('data-suffix') || (el.hasAttribute('data-plus') ? '+' : '');
-    if (reduce) { el.textContent = fmt(to) + suf; return; }
-    var t0 = null, dur = 1400;
-    function step(t) {
-      if (el._done) return;
-      if (!t0) t0 = t;
-      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
-      el.textContent = fmt(to * e) + suf;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-    // never leave a half-counted number on screen (throttled/background tabs)
-    setTimeout(function () { el._done = true; el.textContent = fmt(to) + suf; }, dur + 250);
-  }
-  var nums = document.querySelectorAll('.num[data-to]');
-  if ('IntersectionObserver' in window) {
-    var cio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { count(e.target); cio.unobserve(e.target); } });
-    }, { threshold: 0.6 });
-    nums.forEach(function (n) { cio.observe(n); });
-  }
-
-  /* ---------- video: autoplay muted, play only while visible, sound toggle ---------- */
-  var v = document.getElementById('promo'), b = document.getElementById('sndBtn');
+  /* ---------- video: plays muted while visible, pause/play + sound buttons ---------- */
+  var v = document.getElementById('promo'), b = document.getElementById('sndBtn'), pp = document.getElementById('ppBtn');
   if (v) {
-    var visible = true;
-    function tryPlay() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    var userPaused = reduce; // reduced motion: never autoplay
+    function tryPlay() { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    function syncPP() {
+      var ar = root.lang === 'ar', paused = v.paused;
+      pp.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
+      pp.setAttribute('aria-label', paused ? (ar ? 'شغّل الفيديو' : 'Play video') : (ar ? 'إيقاف الفيديو مؤقتًا' : 'Pause video'));
+    }
+    window.__syncPP = syncPP;
+    v.addEventListener('play', syncPP);
+    v.addEventListener('pause', syncPP);
+    syncPP();
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
-        visible = es[0].isIntersecting;
-        if (visible && !reduce) tryPlay(); else if (!visible) v.pause();
+        if (es[0].isIntersecting) { if (!userPaused) tryPlay(); } else v.pause();
       }, { threshold: 0.25 }).observe(v);
-    } else if (!reduce) tryPlay();
-    if (reduce) v.removeAttribute('autoplay');
+    } else if (!userPaused) tryPlay();
+    function toggle() {
+      if (v.paused) { userPaused = false; tryPlay(); } else { userPaused = true; v.pause(); }
+    }
+    pp.addEventListener('click', toggle);
+    v.addEventListener('click', toggle);
     b.addEventListener('click', function () {
       var on = v.muted;
       v.muted = !on;
-      if (on) { if (v.ended || v.currentTime > v.duration - 0.5) v.currentTime = 0; tryPlay(); }
+      if (on) { userPaused = false; tryPlay(); }
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.querySelector('use').setAttribute('href', on ? '#i-sound' : '#i-mute');
-      b.querySelector('[lang="ar"]').textContent = on ? 'اكتم الصوت' : 'شغّل الصوت';
-      b.querySelector('[lang="en"]').textContent = on ? 'Mute' : 'Sound on';
+      b.querySelector('[data-l="ar"]').textContent = on ? 'اكتم الصوت' : 'شغّل الصوت';
+      b.querySelector('[data-l="en"]').textContent = on ? 'Mute' : 'Sound on';
     });
-    v.addEventListener('click', function () { if (v.paused) tryPlay(); });
   }
 
   /* ---------- bar + dock ---------- */
@@ -174,7 +166,7 @@
     var heroVisible = hr.top < innerHeight - 70 && hr.bottom > 60;
     var jr = joinSec.getBoundingClientRect();
     var atJoin = jr.top < innerHeight && jr.bottom > 0;
-    var on = !heroVisible && !atJoin;
+    var on = scrollY > 160 && !heroVisible && !atJoin; // never over the title on first load
     dock.classList.toggle('is-on', on);
     dock.setAttribute('aria-hidden', on ? 'false' : 'true');
     dock.querySelectorAll('a').forEach(function (a) { a.tabIndex = on ? 0 : -1; });

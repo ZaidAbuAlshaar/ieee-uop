@@ -28,7 +28,7 @@
 html[lang="ar"]{--head:"Readex Pro","Montserrat",system-ui,sans-serif}
 
 /* language switching: both languages live in the HTML */
-html[lang="ar"] body [lang="en"], html[lang="en"] body [lang="ar"]{display:none!important}
+html[lang="ar"] [data-l="en"], html[lang="en"] [data-l="ar"]{display:none!important}
 
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -64,9 +64,15 @@ html[dir="rtl"] .ico--dir{transform:scaleX(-1)}
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:10px 14px;cursor:pointer;min-height:40px;
   transition:background .25s,transform .2s var(--pop)}
 .snd:active{transform:scale(.95)}
-.snd[aria-pressed="true"]{background:rgba(0,98,155,.85)}
+.snd[aria-pressed="true"]{background:rgba(0,98,155,.9)}
+.pp{position:absolute;inset-inline-start:12px;bottom:12px;width:40px;height:40px;display:grid;place-items:center;color:#fff;
+  background:rgba(0,20,45,.62);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;cursor:pointer}
+.pp .ico{width:18px;height:18px}
+.snd{background:rgba(0,20,45,.62)}
+.fallback{margin:14px 0 0;font-size:15px}
+.js .fallback{display:none}
 
-.hero__copy{padding:22px 2px 6px}
+.hero__copy{padding:20px 2px 6px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;font:600 12.5px/1 "Montserrat",sans-serif;
   letter-spacing:.14em;text-transform:uppercase;color:var(--blue);direction:ltr}
 .dot{width:8px;height:8px;border-radius:2px;background:var(--blue);transform:rotate(45deg)}
@@ -120,7 +126,7 @@ html[dir="rtl"] .num{text-align:right}
 /* perks */
 .perks{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:p}
 .perks li{position:relative;padding:16px 18px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);counter-increment:p}
-.perks li::before{content:"0" counter(p);position:absolute;inset-inline-end:16px;top:16px;font:700 12px/1 "Montserrat",sans-serif;color:#9DB0C4;letter-spacing:.06em}
+.perks li::before{content:"0" counter(p);position:absolute;inset-inline-end:16px;top:16px;font:700 12px/1 "Montserrat",sans-serif;color:#7489A0;letter-spacing:.06em}
 .perks h3{margin:0 0 4px;font:600 18px/1.35 var(--head)}
 html[lang="ar"] .perks h3{font-weight:600}
 .perks p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
@@ -187,8 +193,8 @@ html[dir="rtl"] .ig-card small{text-align:right}
 .js [data-anim="rule"]::before{transform:scaleX(0);transform-origin:var(--origin,left);transition:transform .9s var(--ease) .1s}
 html[dir="rtl"]{--origin:right}
 .js [data-anim="rule"].in::before{transform:scaleX(1)}
-.js [data-anim="rule"] h2,.js [data-anim="rule"] .sec__idx{opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .7s var(--ease)}
-.js [data-anim="rule"].in h2,.js [data-anim="rule"].in .sec__idx{opacity:1;transform:none}
+.js [data-anim="rule"] h2{opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.js [data-anim="rule"].in h2{opacity:1;transform:none}
 .js [data-anim="rule"].in h2{transition-delay:.08s}
 /* hero title: word-by-word blur-in (per word, never per letter, so Arabic keeps its joins) */
 .js .w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.18em) scale(1.04);
