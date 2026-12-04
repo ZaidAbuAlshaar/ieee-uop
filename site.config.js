@@ -25,7 +25,7 @@ window.SITE = {
       nameEn: "Abdalrahman Al-Kurdi",
       roleAr: "",
       roleEn: "",
-      phone: ""
+      phone: "+962799171814"
     }
   ]
 };
