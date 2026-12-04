@@ -149,12 +149,29 @@
     v.addEventListener('play', syncPP);
     v.addEventListener('pause', syncPP);
     syncPP();
+    // the video plays once; at the end an invitation shows over the last frame.
+    // Scrolling the video out of view and back starts it again from the top.
+    var ov = document.getElementById('endov'), done = false, left = false;
+    function showEnd(on) {
+      done = on;
+      ov.classList.toggle('is-on', on);
+      ov.setAttribute('aria-hidden', on ? 'false' : 'true');
+      ov.querySelectorAll('a,button').forEach(function (el) { el.tabIndex = on ? 0 : -1; });
+      pp.hidden = on;
+    }
+    function restart() { showEnd(false); left = false; v.currentTime = 0; userPaused = false; tryPlay(); }
+    v.addEventListener('ended', function () { left = false; showEnd(true); });
+    document.getElementById('againBtn').addEventListener('click', restart);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting) { if (!userPaused) tryPlay(); } else v.pause();
+        if (es[0].isIntersecting) {
+          if (done && left && !reduce) restart();
+          else if (!userPaused && !done) tryPlay();
+        } else { left = true; v.pause(); }
       }, { threshold: 0.25 }).observe(v);
     } else if (!userPaused) tryPlay();
     function toggle() {
+      if (done) { restart(); return; }
       if (v.paused) { userPaused = false; tryPlay(); } else { userPaused = true; v.pause(); }
     }
     pp.addEventListener('click', toggle);
