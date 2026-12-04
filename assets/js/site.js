@@ -138,8 +138,20 @@
   /* ---------- video: plays muted while visible, pause/play + sound buttons ---------- */
   var v = document.getElementById('promo'), b = document.getElementById('sndBtn'), pp = document.getElementById('ppBtn');
   if (v) {
-    var userPaused = reduce; // reduced motion: never autoplay
-    function tryPlay() { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    // The video always starts by itself, muted (Zaid's call, 4/12). If the browser refuses
+    // (iPhone Low Power Mode, data saver), it starts at the visitor's first touch, click or key anywhere.
+    var userPaused = false, blocked = false;
+    v.muted = true; v.defaultMuted = true; v.playsInline = true;
+    function tryPlay() {
+      var pr = v.play();
+      if (pr && pr.then) pr.then(function () { blocked = false; }, function () { blocked = true; });
+    }
+    function kick() { if (blocked && !userPaused && !done) tryPlay(); }
+    ['pointerdown', 'touchstart', 'touchend', 'keydown', 'scroll'].forEach(function (e) {
+      addEventListener(e, kick, { passive: true });
+    });
+    v.addEventListener('loadeddata', function () { if (!userPaused && !done && v.paused) tryPlay(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && !userPaused && !done && inView) tryPlay(); });
     function syncPP() {
       var ar = root.lang === 'ar', paused = v.paused;
       pp.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
@@ -151,7 +163,7 @@
     syncPP();
     // the video plays once; at the end an invitation shows over the last frame.
     // Scrolling the video out of view and back starts it again from the top.
-    var ov = document.getElementById('endov'), done = false, left = false;
+    var ov = document.getElementById('endov'), done = false, left = false, inView = true;
     function showEnd(on) {
       done = on;
       ov.classList.toggle('is-on', on);
@@ -164,8 +176,9 @@
     document.getElementById('againBtn').addEventListener('click', restart);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
+        inView = es[0].isIntersecting;
         if (es[0].isIntersecting) {
-          if (done && left && !reduce) restart();
+          if (done && left) restart();
           else if (!userPaused && !done) tryPlay();
         } else { left = true; v.pause(); }
       }, { threshold: 0.25 }).observe(v);
