@@ -24,3 +24,4 @@ The IEEE numbers come from [IEEE at a Glance](https://www.ieee.org/about/at-a-gl
 - Fonts: Montserrat and Readex Pro (SIL Open Font License, see `assets/fonts/`).
 - Music in the video is original, generated in code. There are no samples and no licence to clear.
 - Logos are the IEEE UoP Student Branch's own logo files.
+- The Petra Treasury photo in the video is "Al-Khazneh (The Treasury), Petra, Jordan" by Vyacheslav Argenberg, CC BY 4.0, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Al-Khazneh_(The_Treasury),_Petra,_Jordan.jpg). It is credited inside the video.
