@@ -1,0 +1,26 @@
+# IEEE University of Petra Student Branch
+
+Website: https://zaidabualshaar.github.io/ieee-uop/
+
+A one-page, mobile-first site for the branch (Arabic first, English toggle): an intro video, what IEEE is, why join as a student, how to join, and who to contact.
+
+## Changing things
+
+| What | Where |
+|---|---|
+| Instagram link, join link, contact people and numbers | `site.config.js` (an empty value hides that item) |
+| Page text (Arabic and English sit next to each other) | `index.html` |
+| Colours, fonts, spacing | `assets/css/site.css` |
+| Video and its poster | `assets/video/ieee-uop.mp4`, `assets/video/poster.jpg` |
+
+Push to `main` and GitHub Pages republishes in about a minute.
+
+## Facts and sources
+
+The IEEE numbers come from [IEEE at a Glance](https://www.ieee.org/about/at-a-glance), checked 4/12/2026. The student benefits come from the [official membership page](https://www.ieee.org/membership/join). When you update a number, update the date next to its source on the page.
+
+## Credits
+
+- Fonts: Montserrat and Readex Pro (SIL Open Font License, see `assets/fonts/`).
+- Music in the video is original, generated in code. There are no samples and no licence to clear.
+- Logos are the IEEE UoP Student Branch's own logo files.
