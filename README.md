@@ -13,7 +13,7 @@ A one-page, mobile-first site for the branch (Arabic first, English toggle): an 
 | Colours, fonts, spacing | `assets/css/site.css` |
 | Video and its poster | `assets/video/ieee-uop.mp4`, `assets/video/poster.jpg` |
 
-Push to `main` and GitHub Pages republishes in about a minute.
+Push to `main` and GitHub Pages republishes in about a minute. After changing CSS, JS or `site.config.js`, raise the `?v=` number on their links in `index.html` so phones never mix a cached old file with the new page.
 
 ## Facts and sources
 
