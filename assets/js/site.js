@@ -9,6 +9,24 @@
   var root = document.documentElement;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- always open at the top of the page, with the film playing (Zaid, 4/12) ----------
+     The browser would otherwise put a reloaded page back where the visitor left it, or jump to #about,
+     where the video is out of view and does not start. In-page links scroll without writing #… into the address. */
+  function toTop() { if (scrollY) scrollTo(0, 0); }
+  toTop();
+  addEventListener('load', toTop);
+  addEventListener('pageshow', function (e) { if (e.persisted) toTop(); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var id = a.getAttribute('href').slice(1);
+    var el = id === 'top' || !id ? null : document.getElementById(id);
+    if (id && id !== 'top' && !el) return;
+    e.preventDefault();
+    if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    else scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+
   /* ---------- language ---------- */
   function setLang(l) {
     root.lang = l;
