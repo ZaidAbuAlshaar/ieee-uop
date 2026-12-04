@@ -4,7 +4,7 @@
   // defaults keep the page useful even if site.config.js fails to load
   var S = window.SITE || {
     instagram: 'https://www.instagram.com/ieee.uop/',
-    contacts: [{ nameAr: 'زيد أبو الشعر', nameEn: 'Zaid Abu Alshaar', roleAr: 'نائب رئيس الفرع', roleEn: 'Vice Chair', phone: '+962799569573' }]
+    contacts: [{ nameAr: 'زيد أبو الشعر', nameEn: 'Zaid Abu Alshaar', roleAr: '', roleEn: '', phone: '+962799569573' }]
   };
   var root = document.documentElement;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

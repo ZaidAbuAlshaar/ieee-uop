@@ -16,8 +16,8 @@ window.SITE = {
     {
       nameAr: "زيد أبو الشعر",
       nameEn: "Zaid Abu Alshaar",
-      roleAr: "نائب رئيس الفرع",
-      roleEn: "Vice Chair",
+      roleAr: "",
+      roleEn: "",
       phone: "+962799569573"
     },
     {
