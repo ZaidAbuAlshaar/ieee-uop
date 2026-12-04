@@ -17,10 +17,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/readex-pro-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=7">
+<link rel="stylesheet" href="assets/css/site.css?v=10">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__siteOk)document.documentElement.classList.remove('js');},2500);(function(){try{var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}})();</script>
-<script src="site.config.js?v=7" defer></script>
-<script src="assets/js/site.js?v=7" defer></script>
+<script src="site.config.js?v=10" defer></script>
+<script src="assets/js/site.js?v=10" defer></script>
 </head>
 <body>
 
@@ -52,8 +52,8 @@
   <section class="hero" aria-labelledby="h-title">
     <div class="hero__media" data-anim="media">
       <video id="promo" class="hero__video" playsinline muted loop preload="metadata"
-             poster="assets/video/poster.jpg?v=7" aria-label="فيديو تعريفي عن IEEE">
-        <source src="assets/video/ieee-uop.mp4?v=7" type="video/mp4">
+             poster="assets/video/poster.jpg?v=10" aria-label="فيديو تعريفي عن IEEE">
+        <source src="assets/video/ieee-uop.mp4?v=10" type="video/mp4">
       </video>
       <button class="pp" type="button" id="ppBtn" aria-label="إيقاف الفيديو مؤقتًا"><svg aria-hidden="true" focusable="false" class="ico"><use href="#i-pause"/></svg></button>
       <button class="snd" type="button" id="sndBtn" aria-pressed="false">
@@ -146,16 +146,47 @@
     <div class="sec__head" data-anim="rule">
       <h2 id="h-do"><span data-l="ar" lang="ar">شو بنعمل بالفرع؟</span><span data-l="en" lang="en">What we do</span></h2>
     </div>
-    <div class="moments">
-      <figure class="moment" data-anim="up">
-        <img src="assets/img/workshop.jpg?v=7" alt="ملصق ورشة هندسة الأوامر (Prompt Engineering)" loading="lazy" width="720" height="900">
-        <figcaption><b><span data-l="ar" lang="ar">ورش تقنية</span><span data-l="en" lang="en">Tech workshops</span></b><span data-l="ar" lang="ar">مثل ورشة هندسة الأوامر (<bdi>Prompt Engineering</bdi>).</span><span data-l="en" lang="en">Like the Prompt Engineering session.</span></figcaption>
-      </figure>
-      <figure class="moment" data-anim="up">
-        <img src="assets/img/trophy.jpg?v=7" alt="كأس IEEE Sustainable Tech Hackathon 2025" loading="lazy" width="723" height="900">
-        <figcaption><b><span data-l="ar" lang="ar">هاكاثونات</span><span data-l="en" lang="en">Hackathons</span></b><span data-l="ar" lang="ar">كأس <bdi>IEEE Sustainable Tech Hackathon 2025</bdi>.</span><span data-l="en" lang="en">The IEEE Sustainable Tech Hackathon 2025 cup.</span></figcaption>
-      </figure>
-    </div>
+    <p class="do-lede" data-anim="words"><span data-l="ar" lang="ar">مؤتمرات، محاضرات، دورات، ورشات، هاكاثونات… <span class="hl">وجوائز.</span></span><span data-l="en" lang="en">Conferences, talks, courses, workshops, hackathons… <span class="hl">and prizes.</span></span></p>
+    <ol class="reel" id="reel" aria-label="شو بنعمل بالفرع">
+      <li class="act" data-anim="up">
+        <figure>
+          <img src="assets/img/do-conference.jpg?v=10" alt="قاعة مليانة طلاب بفعالية IMPACT عن الواقع الافتراضي" loading="lazy" decoding="async" width="960" height="1200">
+          <figcaption><span class="act__n">01</span><b><span data-l="ar" lang="ar">مؤتمرات وفعاليات</span><span data-l="en" lang="en">Conferences &amp; events</span></b><small><span data-l="ar" lang="ar">فعالية <bdi>IMPACT</bdi> عن الواقع الافتراضي</span><span data-l="en" lang="en">IMPACT, an event on virtual reality</span></small></figcaption>
+        </figure>
+      </li>
+      <li class="act" data-anim="up">
+        <figure>
+          <img src="assets/img/do-talk.jpg?v=10" alt="متحدث بيفتتح جلسة عن الواقع الافتراضي" loading="lazy" decoding="async" width="960" height="1200">
+          <figcaption><span class="act__n">02</span><b><span data-l="ar" lang="ar">محاضرات وجلسات</span><span data-l="en" lang="en">Talks &amp; sessions</span></b><small><span data-l="ar" lang="ar">جلسة <bdi>Gaming in Virtual Reality</bdi></span><span data-l="en" lang="en">A “Gaming in Virtual Reality” session</span></small></figcaption>
+        </figure>
+      </li>
+      <li class="act" data-anim="up">
+        <figure>
+          <img src="assets/img/workshop.jpg?v=10" alt="ملصق ورشة هندسة الأوامر (Prompt Engineering)" loading="lazy" decoding="async" width="720" height="900">
+          <figcaption><span class="act__n">03</span><b><span data-l="ar" lang="ar">ورشات ودورات</span><span data-l="en" lang="en">Workshops &amp; courses</span></b><small><span data-l="ar" lang="ar">ورشة هندسة الأوامر (<bdi>Prompt Engineering</bdi>)</span><span data-l="en" lang="en">The Prompt Engineering workshop</span></small></figcaption>
+        </figure>
+      </li>
+      <li class="act" data-anim="up">
+        <figure>
+          <img src="assets/img/do-hackathon.jpg?v=10" alt="فريق من جامعة البترا على مسرح IEEE AgriTech Hackathon 2025" loading="lazy" decoding="async" width="960" height="1200">
+          <figcaption><span class="act__n">04</span><b><span data-l="ar" lang="ar">هاكاثونات</span><span data-l="en" lang="en">Hackathons</span></b><small><span data-l="ar" lang="ar">الجولة النهائية من <bdi>IEEE AgriTech Hackathon 2025</bdi></span><span data-l="en" lang="en">Final round of the IEEE AgriTech Hackathon 2025</span></small></figcaption>
+        </figure>
+      </li>
+      <li class="act" data-anim="up">
+        <figure>
+          <img src="assets/img/do-prize.jpg?v=10" alt="طالب ماسك كأس وشيك المركز الأول من IEEE قدّام مباني جامعة البترا" loading="lazy" decoding="async" width="960" height="1200">
+          <figcaption><span class="act__n">05</span><b><span data-l="ar" lang="ar">جوائز</span><span data-l="en" lang="en">Prizes</span></b><small><span data-l="ar" lang="ar">المركز الأول في <bdi>SustainableTech Hackathon 2025</bdi></span><span data-l="en" lang="en">First place at the SustainableTech Hackathon 2025</span></small></figcaption>
+        </figure>
+      </li>
+      <li class="act act--cta" data-anim="up">
+        <a href="#join">
+          <img class="act__logo" src="assets/img/logo-uop-sb-white.png" alt="" width="779" height="250" loading="lazy">
+          <b><span data-l="ar" lang="ar">بدك تكون بالصورة الجاية؟</span><span data-l="en" lang="en">Want to be in the next photo?</span></b>
+          <span class="act__go"><span data-l="ar" lang="ar">سجّل عضويتك</span><span data-l="en" lang="en">Join IEEE</span><svg aria-hidden="true" focusable="false" class="ico ico--dir"><use href="#i-arrow"/></svg></span>
+        </a>
+      </li>
+    </ol>
+    <div class="reel-bar" aria-hidden="true"><i></i></div>
   </section>
 
   <!-- HOW TO JOIN -->

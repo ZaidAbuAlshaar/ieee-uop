@@ -131,14 +131,35 @@ html[dir="rtl"] .num{text-align:right}
 html[lang="ar"] .perks h3{font-weight:600}
 .perks p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
 
-/* moments (real photos) */
-.moments{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
-  margin:0 calc(var(--pad) * -1);padding:4px var(--pad) 12px;scrollbar-width:none;overscroll-behavior-x:contain}
-.moments::-webkit-scrollbar{display:none}
-.moment{margin:0;scroll-snap-align:center;border-radius:var(--r);overflow:hidden;background:var(--tint);border:1px solid var(--line)}
-.moment img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.moment figcaption{display:flex;flex-direction:column;gap:2px;padding:12px 14px 14px;font-size:14.5px;line-height:1.5;color:var(--muted)}
-.moment figcaption b{color:var(--ink);font:600 16px/1.35 var(--head)}
+/* what we do: big line + photo reel (swipe on phones, grid on wider screens) */
+.do-lede{margin:2px 0 22px;font:700 clamp(25px,7.2vw,46px)/1.32 var(--head);letter-spacing:-.015em;color:var(--ink);max-width:21ch}
+html[lang="ar"] .do-lede{line-height:1.55;letter-spacing:0;max-width:19ch}
+.do-lede .hl{color:var(--petra)}
+.reel{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:80%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+  margin:0 calc(var(--pad) * -1);padding:4px var(--pad) 4px;scroll-padding-inline:var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
+.reel::-webkit-scrollbar{display:none}
+.act{scroll-snap-align:start;min-width:0}
+.act figure{margin:0}
+.act figure img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);background:var(--tint);
+  box-shadow:0 1px 0 rgba(11,29,51,.04),0 14px 30px -18px rgba(0,40,85,.45)}
+.act figcaption{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:2px;padding:13px 2px 0;align-items:baseline}
+.act__n{grid-row:span 2;font:700 13px/1 "Montserrat",sans-serif;color:var(--blue);letter-spacing:.06em;padding-top:4px}
+.act figcaption b{font:700 20px/1.3 var(--head);color:var(--ink)}
+.act figcaption small{font-size:14px;line-height:1.5;color:var(--muted)}
+.act--cta a{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:18px;aspect-ratio:4/5;padding:24px 22px;
+  border-radius:var(--r);overflow:hidden;color:#fff;text-decoration:none;
+  background:radial-gradient(120% 70% at 85% 0%,rgba(0,181,226,.38),transparent 60%),linear-gradient(160deg,#00467A,var(--navy) 70%)}
+.act__logo{display:block;width:min(78%,260px);height:auto}
+.act--cta b{font:700 clamp(26px,7vw,34px)/1.3 var(--head);max-width:12ch}
+html[lang="ar"] .act--cta b{line-height:1.5}
+.act__go{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:13px 18px;border-radius:12px;background:#fff;color:var(--navy);
+  font:600 16px/1.2 var(--head);transition:transform .35s var(--ease)}
+.act__go .ico{width:18px;height:18px}
+html[dir="rtl"] .act__go .ico--dir{transform:scaleX(-1)}
+.act--cta a:hover .act__go{transform:translateY(-2px)}
+.act--cta a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.reel-bar{position:relative;height:3px;margin:16px auto 0;width:min(160px,40%);background:var(--line);border-radius:3px;overflow:hidden}
+.reel-bar i{position:absolute;top:0;bottom:0;inset-inline-start:var(--x,0%);width:var(--w,18%);background:var(--blue);border-radius:3px}
 
 /* steps */
 .sec--join{padding-bottom:12px}
@@ -211,7 +232,8 @@ html[dir="rtl"]{--origin:right}
 @media (min-width:560px){
   .btn--main{flex:0 1 auto}
   .btn--ghost{flex:0 1 auto}
-  .moments{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,360px));justify-content:center;overflow:visible;margin:0;padding:4px 0 0}
+  .reel{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px;overflow:visible;margin:0;padding:4px 0 0}
+  .reel-bar{display:none}
   .people{grid-template-columns:1fr 1fr}
 }
 @media (min-width:900px){
@@ -225,6 +247,9 @@ html[dir="rtl"]{--origin:right}
   .stat,.stat:nth-child(odd),.stat:nth-child(even){padding:20px 18px 18px;border-inline-end:1px solid var(--line)}
   .stat:nth-child(3n){border-inline-end:0}
   .perks{grid-template-columns:1fr 1fr}
+  .reel{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 22px}
+  .act figure img{transition:transform .6s var(--ease)}
+  .act figure:hover img{transform:translateY(-4px)}
   .sec{padding-top:72px}
   .dock{display:none}
   .foot{padding-bottom:40px}

@@ -103,9 +103,24 @@
   var heroItems = hero.querySelectorAll('[data-anim]');
   heroItems.forEach(function (el, i) { if (!el.style.getPropertyValue('--d')) el.style.setProperty('--d', (i * 0.12) + 's'); });
   // stagger siblings inside grids
-  document.querySelectorAll('.stats, .perks, .moments, .steps').forEach(function (g) {
-    Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--d', (i * 0.07) + 's'); });
+  document.querySelectorAll('.stats, .perks, .reel, .steps').forEach(function (g) {
+    Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--d', (Math.min(i, 3) * 0.07) + 's'); });
   });
+
+  /* ---------- photo reel: progress line under the swipe row (RTL-safe) ---------- */
+  var reel = document.getElementById('reel'), reelBar = document.querySelector('.reel-bar i');
+  if (reel && reelBar) {
+    var tick = function () {
+      var max = reel.scrollWidth - reel.clientWidth;
+      var w = max > 0 ? reel.clientWidth / reel.scrollWidth : 1;
+      var p = max > 0 ? Math.min(Math.abs(reel.scrollLeft) / max, 1) : 0;
+      reelBar.style.setProperty('--w', (w * 100).toFixed(2) + '%');
+      reelBar.style.setProperty('--x', (p * (1 - w) * 100).toFixed(2) + '%');
+    };
+    reel.addEventListener('scroll', tick, { passive: true });
+    window.addEventListener('resize', tick);
+    tick();
+  }
 
   var all = document.querySelectorAll('[data-anim]');
   if (reduce || !('IntersectionObserver' in window)) {
