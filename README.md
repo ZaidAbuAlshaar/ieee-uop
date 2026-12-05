@@ -2,13 +2,13 @@
 
 Website: https://zaidabualshaar.github.io/ieee-uop/
 
-A one-page, mobile-first site for the branch (Arabic first, English toggle): an intro video, what IEEE is, why join as a student, how to join, and who to contact.
+A one-page, mobile-first site for the branch (Arabic first, English toggle): an intro video, what IEEE is, why join as a student, how to join, and how to reach the branch (its WhatsApp community).
 
 ## Changing things
 
 | What | Where |
 |---|---|
-| Instagram link, join link, contact people and numbers | `site.config.js` (an empty value hides that item) |
+| Instagram link, join link, WhatsApp community link, contact people (none listed now) | `site.config.js` (an empty value hides that item) |
 | Page text (Arabic and English sit next to each other) | `index.html` |
 | Colours, fonts, spacing | `assets/css/site.css` |
 | Video and its poster | `assets/video/ieee-uop.mp4`, `assets/video/poster.jpg` |

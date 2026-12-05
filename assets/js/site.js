@@ -36,9 +36,23 @@
     try { localStorage.setItem('lang', l); } catch (e) {}
     var v = document.getElementById('promo');
     if (v) v.setAttribute('aria-label', l === 'ar' ? 'فيديو تعريفي عن IEEE' : 'IEEE intro video');
+    syncLabels(l);
     if (window.__syncPP) window.__syncPP();
     syncBranch();
   }
+  // image descriptions and list labels follow the language (Arabic is in the HTML, English in data-*-en)
+  function syncLabels(l) {
+    document.querySelectorAll('[data-alt-en]').forEach(function (el) {
+      if (!el.hasAttribute('data-alt-ar')) el.setAttribute('data-alt-ar', el.getAttribute('alt') || '');
+      el.setAttribute('alt', el.getAttribute(l === 'en' ? 'data-alt-en' : 'data-alt-ar'));
+    });
+    document.querySelectorAll('[data-aria-en]').forEach(function (el) {
+      if (!el.hasAttribute('data-aria-ar')) el.setAttribute('data-aria-ar', el.getAttribute('aria-label') || '');
+      el.setAttribute('aria-label', el.getAttribute(l === 'en' ? 'data-aria-en' : 'data-aria-ar'));
+    });
+  }
+  syncLabels(root.lang === 'en' ? 'en' : 'ar');
+  (function () { var v0 = document.getElementById('promo'); if (v0 && root.lang === 'en') v0.setAttribute('aria-label', 'IEEE intro video'); })();
   document.getElementById('langBtn').addEventListener('click', function () {
     setLang(root.lang === 'ar' ? 'en' : 'ar');
   });
@@ -77,7 +91,7 @@
     var m = d.match(/^\+962(7\d)(\d{3})(\d{4})$/);
     return m ? '+962 ' + m[1] + ' ' + m[2] + ' ' + m[3] : d;
   }
-  var people = (S.contacts || []).filter(function (c) { return c && c.phone; });
+  var people = (S.contacts || []).filter(function (c) { return c && c.phone; }).map(function (c) { c.phone = String(c.phone); return c; });
   var ul = document.getElementById('people');
   people.forEach(function (c, i) {
     var digits = c.phone.replace(/\D/g, '');
@@ -103,6 +117,11 @@
   var dockWa = document.querySelector('.dock__wa');
   var dockTo = S.community || (people[0] ? 'https://wa.me/' + people[0].phone.replace(/\D/g, '') : '');
   if (dockWa && dockTo) { dockWa.href = dockTo; dockWa.target = '_blank'; dockWa.rel = 'noopener'; }
+  // no community and no person listed: the WhatsApp shortcuts would lead nowhere, so they go
+  if (!dockTo) {
+    if (dockWa) dockWa.hidden = true;
+    document.querySelectorAll('[data-wa-entry]').forEach(function (a) { a.hidden = true; });
+  }
 
   /* ---------- hero title: split into words (per word keeps Arabic letters joined) ---------- */
   document.querySelectorAll('[data-anim="words"] > span').forEach(function (span) {
@@ -161,7 +180,11 @@
     requestAnimationFrame(function () { heroItems.forEach(function (el) { el.classList.add('in'); }); });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        if (!e.isIntersecting) return;
+        // the swipe row on phones: all its cards come in together, so a fast swipe never lands on a blank card
+        var reel = e.target.closest('.reel'), swipe = reel && reel.scrollWidth > reel.clientWidth + 4;
+        var group = swipe ? reel.querySelectorAll('[data-anim]') : [e.target];
+        Array.prototype.forEach.call(group, function (el) { el.classList.add('in'); io.unobserve(el); });
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     all.forEach(function (el) { if (!hero.contains(el)) io.observe(el); });
