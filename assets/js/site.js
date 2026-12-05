@@ -35,6 +35,7 @@
     var v = document.getElementById('promo');
     if (v) v.setAttribute('aria-label', l === 'ar' ? 'فيديو تعريفي عن IEEE' : 'IEEE intro video');
     if (window.__syncPP) window.__syncPP();
+    syncBranch();
   }
   document.getElementById('langBtn').addEventListener('click', function () {
     setLang(root.lang === 'ar' ? 'en' : 'ar');
@@ -49,6 +50,17 @@
   bind('join', S.joinUrl);
   bind('joinInfo', S.joinInfoUrl);
   bind('instagram', S.instagram);
+  // the branch's full website: same page in the visitor's language (/ar or /en)
+  var BRANCH = typeof S.branchSite === 'string' ? S.branchSite.replace(/\/+$/, '') : 'https://uop.ieeejordan.org';
+  function syncBranch() {
+    var l = root.lang === 'en' ? 'en' : 'ar';
+    document.querySelectorAll('[data-branch]').forEach(function (a) {
+      if (BRANCH) a.href = BRANCH + '/' + l + a.getAttribute('data-branch');
+      else a.hidden = true;
+    });
+    if (!BRANCH) document.querySelectorAll('[data-branch-wrap]').forEach(function (w) { w.hidden = true; });
+  }
+  syncBranch();
   if (S.instagram) {
     var m = S.instagram.match(/instagram\.com\/([^/?#]+)/i);
     document.querySelectorAll('[data-ig-handle]').forEach(function (el) { el.textContent = m ? '@' + m[1] : S.instagram; });

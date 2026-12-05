@@ -17,10 +17,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/readex-pro-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=22">
+<link rel="stylesheet" href="assets/css/site.css?v=23">
 <script>try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);}catch(e){}document.documentElement.classList.add('js');setTimeout(function(){if(!window.__siteOk)document.documentElement.classList.remove('js');},2500);(function(){try{var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}})();</script>
-<script src="site.config.js?v=22" defer></script>
-<script src="assets/js/site.js?v=22" defer></script>
+<script src="site.config.js?v=23" defer></script>
+<script src="assets/js/site.js?v=23" defer></script>
 </head>
 <body>
 
@@ -235,6 +235,29 @@
       </li>
     </ol>
     <div class="reel-bar" aria-hidden="true"><i></i></div>
+
+    <!-- bridge to the branch's full website (record of achievements, events, projects) -->
+    <aside class="rec" data-branch-wrap data-anim="up" aria-labelledby="h-rec">
+      <div class="rec__head">
+        <p class="rec__k" lang="en">uop.ieeejordan.org</p>
+        <h3 class="rec__t" id="h-rec"><span data-l="ar" lang="ar">بدك تشوف كل إشي عملناه؟</span><span data-l="en" lang="en">Want the full record?</span></h3>
+        <p class="rec__s"><span data-l="ar" lang="ar">موقع الفرع فيه السجل الكامل، وكل إنجاز مربوط بمصدره.</span><span data-l="en" lang="en">The branch website keeps the full record, with every result linked to its source.</span></p>
+      </div>
+      <ul class="rec__list">
+        <li><a class="rec__row" data-branch="/achievements" href="https://uop.ieeejordan.org/ar/achievements" target="_blank" rel="noopener">
+          <span class="rec__n">01</span>
+          <span><b><span data-l="ar" lang="ar">إنجازات الفرع</span><span data-l="en" lang="en">Achievements</span></b><small><span data-l="ar" lang="ar">كل مركز وجائزة، مع رابط المصدر</span><span data-l="en" lang="en">Every place and award, with its source</span></small></span>
+          <svg aria-hidden="true" focusable="false" class="ico"><use href="#i-ext"/></svg></a></li>
+        <li><a class="rec__row" data-branch="/events" href="https://uop.ieeejordan.org/ar/events" target="_blank" rel="noopener">
+          <span class="rec__n">02</span>
+          <span><b><span data-l="ar" lang="ar">أرشيف الفعاليات</span><span data-l="en" lang="en">Event archive</span></b><small><span data-l="ar" lang="ar">ورش ومحاضرات ومسابقات من&nbsp;2018</span><span data-l="en" lang="en">Workshops, talks and competitions since 2018</span></small></span>
+          <svg aria-hidden="true" focusable="false" class="ico"><use href="#i-ext"/></svg></a></li>
+        <li><a class="rec__row" data-branch="/projects" href="https://uop.ieeejordan.org/ar/projects" target="_blank" rel="noopener">
+          <span class="rec__n">03</span>
+          <span><b><span data-l="ar" lang="ar">المشاريع</span><span data-l="en" lang="en">Projects</span></b><small><span data-l="ar" lang="ar">مشاريع طلاب الفرع بالتفصيل</span><span data-l="en" lang="en">Members’ projects in detail</span></small></span>
+          <svg aria-hidden="true" focusable="false" class="ico"><use href="#i-ext"/></svg></a></li>
+      </ul>
+    </aside>
   </section>
 
   <!-- HOW TO JOIN -->
@@ -266,6 +289,11 @@
       <span><b data-l="ar" lang="ar">تابعنا على Instagram</b><b data-l="en" lang="en">Follow us on Instagram</b><small data-ig-handle></small></span>
       <svg aria-hidden="true" focusable="false" class="ico ico--dir"><use href="#i-arrow"/></svg>
     </a>
+    <a class="site-card" data-anim="up" data-branch="" href="https://uop.ieeejordan.org/ar" target="_blank" rel="noopener">
+      <img src="assets/img/treasury.png" alt="" width="156" height="181" class="site-card__mark">
+      <span><b data-l="ar" lang="ar">موقع الفرع الكامل</b><b data-l="en" lang="en">The branch website</b><small>uop.ieeejordan.org</small></span>
+      <svg aria-hidden="true" focusable="false" class="ico"><use href="#i-ext"/></svg>
+    </a>
   </section>
 
 </main>
@@ -276,6 +304,7 @@
   <p class="foot__links">
     <a href="https://www.ieee.org/" target="_blank" rel="noopener">ieee.org</a>
     <a data-link="instagram" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
+    <a data-branch="" href="https://uop.ieeejordan.org/ar" target="_blank" rel="noopener">uop.ieeejordan.org</a>
     <a href="#top"><span data-l="ar" lang="ar">للأعلى</span><span data-l="en" lang="en">Back to top</span></a>
   </p>
 </footer>

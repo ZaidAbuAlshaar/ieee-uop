@@ -11,6 +11,10 @@ window.SITE = {
   joinUrl: "https://www.ieee.org/membership-application/public/join.html",
   joinInfoUrl: "https://www.ieee.org/membership/join#id-7311-Students-",
 
+  // The branch's full website (achievements, events archive, projects). Links open its Arabic or
+  // English pages to match the visitor's language. "" hides every link to it.
+  branchSite: "https://uop.ieeejordan.org",
+
   // People to contact. phone in international format, digits only after the +
   contacts: [
     {
