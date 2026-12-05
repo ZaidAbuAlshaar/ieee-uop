@@ -5,7 +5,8 @@
   // defaults keep the page useful even if site.config.js fails to load
   var S = window.SITE || {
     instagram: 'https://www.instagram.com/ieee.uop/',
-    contacts: [{ nameAr: 'زيد أبو الشعر', nameEn: 'Zaid Abu Alshaar', roleAr: '', roleEn: '', phone: '+962799569573' }]
+    community: 'https://chat.whatsapp.com/Dfa5tcxYC8MKB0q22yl5OM',
+    contacts: []
   };
   var root = document.documentElement;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -52,6 +53,7 @@
   bind('joinInfo', S.joinInfoUrl);
   bind('instagram', S.instagram);
   bind('community', S.community);
+  if (!S.community) document.querySelectorAll('[data-community-wrap]').forEach(function (w) { w.hidden = true; });
   // the branch's full website: same page in the visitor's language (/ar or /en)
   var BRANCH = typeof S.branchSite === 'string' ? S.branchSite.replace(/\/+$/, '') : 'https://uop.ieeejordan.org';
   function syncBranch() {
@@ -70,7 +72,7 @@
 
   /* ---------- contacts ---------- */
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function pretty(p) { // +962799569573 -> +962 79 956 9573
+  function pretty(p) { // +962791234567 -> +962 79 123 4567
     var d = p.replace(/[^\d+]/g, '');
     var m = d.match(/^\+962(7\d)(\d{3})(\d{4})$/);
     return m ? '+962 ' + m[1] + ' ' + m[2] + ' ' + m[3] : d;
@@ -96,13 +98,11 @@
       '</div>';
     ul.appendChild(li);
   });
-  if (!people.length) ul.hidden = true;
-  // dock WhatsApp goes straight to the first contact when there is one
-  if (people[0]) {
-    var wa = document.querySelector('.dock__wa');
-    wa.href = 'https://wa.me/' + people[0].phone.replace(/\D/g, '');
-    wa.target = '_blank'; wa.rel = 'noopener';
-  }
+  ul.hidden = !people.length;
+  // dock WhatsApp: straight into the community (or the first contact, if one is listed)
+  var dockWa = document.querySelector('.dock__wa');
+  var dockTo = S.community || (people[0] ? 'https://wa.me/' + people[0].phone.replace(/\D/g, '') : '');
+  if (dockWa && dockTo) { dockWa.href = dockTo; dockWa.target = '_blank'; dockWa.rel = 'noopener'; }
 
   /* ---------- hero title: split into words (per word keeps Arabic letters joined) ---------- */
   document.querySelectorAll('[data-anim="words"] > span').forEach(function (span) {

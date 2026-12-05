@@ -7,7 +7,8 @@ window.SITE = {
   // Branch Instagram, full link, e.g. "https://www.instagram.com/your_handle/"
   instagram: "https://www.instagram.com/ieee.uop/",
 
-  // Branch WhatsApp community (invite link). "" hides the "join our community" card and footer link.
+  // Branch WhatsApp community (invite link). "" hides the community block and footer link.
+  // If the link is reset in WhatsApp, also replace assets/img/qr-community.png (the QR shown on desktop).
   community: "https://chat.whatsapp.com/Dfa5tcxYC8MKB0q22yl5OM",
 
   // Official IEEE student application (ieee.org) and the info page behind it
@@ -18,21 +19,7 @@ window.SITE = {
   // English pages to match the visitor's language. "" hides every link to it.
   branchSite: "https://uop.ieeejordan.org",
 
-  // People to contact. phone in international format, digits only after the +
-  contacts: [
-    {
-      nameAr: "زيد أبو الشعر",
-      nameEn: "Zaid Abu Alshaar",
-      roleAr: "",
-      roleEn: "",
-      phone: "+962799569573"
-    },
-    {
-      nameAr: "عبد الرحمن الكردي",
-      nameEn: "Abdalrahman Al-Kurdi",
-      roleAr: "",
-      roleEn: "",
-      phone: "+962799171814"
-    }
-  ]
+  // People to contact by phone. Kept empty on purpose (5/12): students reach the branch through the
+  // WhatsApp community above. Add { nameAr, nameEn, roleAr, roleEn, phone: "+962..." } to show a person card again.
+  contacts: []
 };
