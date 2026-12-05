@@ -312,6 +312,7 @@ html[dir="rtl"] .site-card .ico{transform:scaleX(-1)}
 .foot{max-width:var(--max);margin:48px auto 0;padding:28px var(--pad) calc(110px + var(--safe-b));text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 .foot__mark{width:44px;height:auto;margin:0 auto 10px;opacity:.9}
 .foot p{margin:4px 0}
+.foot__where{font-size:13px;opacity:.85}
 .foot__links{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-top:10px!important}
 .foot__links a{color:var(--blue);text-decoration:none;font-weight:500;padding:6px 2px}
 

@@ -1,0 +1,32 @@
+# IEEE University of Petra Student Branch · فرع IEEE الطلابي في جامعة البترا
+
+> The student-facing page of the IEEE Student Branch at the University of Petra (IEEE UoP), Amman, Jordan: what IEEE is, why to become a student member, how to join, and who to contact. The branch is part of the IEEE Jordan Section in IEEE Region 8. The page is bilingual (Arabic first, English beside it). The branch's full record of achievements, events and projects is at https://uop.ieeejordan.org.
+
+## Key facts
+- Name: IEEE Student Branch — University of Petra (also: IEEE UoP, IEEE UoP Student Branch, فرع IEEE الطلابي في جامعة البترا)
+- Where: University of Petra, Amman, Jordan (https://www.uop.edu.jo/)
+- Part of: IEEE Jordan Section (https://jordan.ieee.org/), IEEE Region 8
+- What the branch does: conferences, talks, courses, workshops, hackathons and competitions, and prizes
+- Instagram: https://www.instagram.com/ieee.uop/
+- WhatsApp: +962 79 956 9573 (Zaid Abu Alshaar), +962 79 917 1814 (Abdalrahman Al-Kurdi)
+
+## How to join (IEEE student membership)
+1. Open the official membership page on ieee.org and choose "Join as a Student": https://www.ieee.org/membership-application/public/join.html
+2. Create an IEEE Account and pick "University of Petra" in the education details.
+3. Pay the yearly student dues (ieee.org shows them for your country), then message the branch to join the branch group.
+
+## Why student membership
+- Network: students, experts and mentors worldwide, plus local activities.
+- Skills: courses, seminars and certifications.
+- Awards and grants: student awards, scholarships, free webinars and events.
+- Student rates: discounts and student prices for events and conferences.
+Source: https://www.ieee.org/membership/join
+
+## About IEEE (source: IEEE at a Glance, ieee.org, checked 2026-12-04)
+IEEE is the world's largest technical professional organization, dedicated to advancing technology for the benefit of humanity: 533,000+ members in 190+ countries, 3,759 student branches, 39 technical societies, 7M+ documents in IEEE Xplore, 2,000+ conferences and events a year.
+
+## Pages
+- This page: https://zaidabualshaar.github.io/ieee-uop/
+- Branch achievements: https://uop.ieeejordan.org/en/achievements
+- Branch events archive: https://uop.ieeejordan.org/en/events
+- Branch projects: https://uop.ieeejordan.org/en/projects

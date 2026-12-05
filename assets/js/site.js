@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   window.__siteOk = 1;
+  try { console.log('%cIEEE UoP Student Branch', 'font:700 14px sans-serif;color:#00629B', '\nDesigned & built by Zaid Abu Alshaar · https://github.com/ZaidAbuAlshaar'); } catch (e) {}
   // defaults keep the page useful even if site.config.js fails to load
   var S = window.SITE || {
     instagram: 'https://www.instagram.com/ieee.uop/',
