@@ -45,12 +45,13 @@
   /* ---------- links from site.config.js ---------- */
   function bind(key, url) {
     document.querySelectorAll('[data-link="' + key + '"]').forEach(function (a) {
-      if (url) { a.href = url; a.hidden = false; } else if (key === 'instagram') { a.hidden = true; }
+      if (url) { a.href = url; a.hidden = false; } else if (key === 'instagram' || key === 'community') { a.hidden = true; }
     });
   }
   bind('join', S.joinUrl);
   bind('joinInfo', S.joinInfoUrl);
   bind('instagram', S.instagram);
+  bind('community', S.community);
   // the branch's full website: same page in the visitor's language (/ar or /en)
   var BRANCH = typeof S.branchSite === 'string' ? S.branchSite.replace(/\/+$/, '') : 'https://uop.ieeejordan.org';
   function syncBranch() {

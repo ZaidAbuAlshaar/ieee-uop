@@ -7,6 +7,9 @@ window.SITE = {
   // Branch Instagram, full link, e.g. "https://www.instagram.com/your_handle/"
   instagram: "https://www.instagram.com/ieee.uop/",
 
+  // Branch WhatsApp community (invite link). "" hides the "join our community" card and footer link.
+  community: "https://chat.whatsapp.com/Dfa5tcxYC8MKB0q22yl5OM",
+
   // Official IEEE student application (ieee.org) and the info page behind it
   joinUrl: "https://www.ieee.org/membership-application/public/join.html",
   joinInfoUrl: "https://www.ieee.org/membership/join#id-7311-Students-",
